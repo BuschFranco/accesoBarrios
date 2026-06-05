@@ -122,3 +122,37 @@ Se considera integrar un modelo de IA dentro del flujo conversacional del bot de
 * **Experiencia más fluida:** La conversación se siente humana y predecible para el residente, reduciendo la fricción y los errores de uso.
 
 Adicionalmente, adoptar un modelo de IA como capa transversal del producto abre la puerta a extender esa capacidad a otros niveles del negocio, como asistencia al administrador del barrio, resúmenes automáticos de actividad, o gestión de consultas frecuentes, sin necesidad de incorporar nueva infraestructura.
+# Manual Expiration (Check to Mark Authorization as Vencida)
+
+En la vista **Guardia** del panel de administración ahora se muestra un **checkbox** junto a cada autorización. Al marcarlo, la autorización pasa a estado **Vencida** sin esperar a que la hora de fin transcurra. Este cambio actualiza el campo correspondiente en la base de datos (`estado = 'Vencido'`).
+
+## Actualización del Mapa de Funcionamiento
+```mermaid
+graph TD
+    %% Existing nodes
+    Superadmin[Nosotros: Superadmin]
+    Admin_Barrio[Administración del Barrio]
+    Excel[Excel/CSV de Residentes]
+    Residente[Residentes del Barrio]
+    Panel_Super[Panel Superadmin]
+    Panel_Admin_Barrio[Panel Administración Barrio]
+    WAP[WhatsApp Business API]
+    NextAPI[Next.js API Routes]
+    N8N[n8n Workflows]
+    BaseDatos[(Base de Datos)]
+    %% New node for manual check
+    ManualCheck[Check Manual Vencimiento]
+    
+    Superadmin <--> |Monitorea Suscripciones| Panel_Super
+    Admin_Barrio <--> |Consulta Visual de Accesos| Panel_Admin_Barrio
+    Residente <--> |Mensajes y Botones| WAP
+    Admin_Barrio -->|Sube / Provee| Excel
+    Excel -->|Importación Directa| BaseDatos
+    Panel_Super <--> |Llamadas API| NextAPI
+    Panel_Admin_Barrio <--> |Llamadas API| NextAPI
+    WAP <--> |Webhooks & Mensajes| N8N
+    NextAPI <--> |Consulta de Datos| BaseDatos
+    N8N <--> |Consulta Teléfono & Guarda Visitas| BaseDatos
+    Panel_Admin_Barrio -->|Marca Vencida manualmente| ManualCheck
+    ManualCheck -->|Actualiza estado a Vencido| BaseDatos
+```
