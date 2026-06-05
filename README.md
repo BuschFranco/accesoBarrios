@@ -18,9 +18,8 @@ Accesos digitaliza el proceso de autorización de ingresos a barrios privados. L
 accesoBarrios/
 ├── aplicaciones/
 │   └── CRM/              # Panel web para guardias y administración
-├── Docs/
-│   └── Accesos_Especificacion_de_Producto.md
-└── mapeo_proyecto_producto_bot_barrio.pdf
+└── Docs/
+    └── Accesos_Especificacion_de_Producto.md
 ```
 
 ### Aplicaciones
@@ -34,7 +33,6 @@ accesoBarrios/
 | Documento | Descripción |
 |-----------|-------------|
 | `Docs/Accesos_Especificacion_de_Producto.md` | Especificación de producto |
-| `mapeo_proyecto_producto_bot_barrio.pdf` | Mapeo técnico del proyecto — arquitectura, flujos, modelo de datos, stack sugerido |
 
 ---
 
@@ -60,13 +58,13 @@ https://<dominio>/admin
 - **Estilos:** Tailwind CSS v4
 - **Lenguaje:** TypeScript
 - **Auth:** token por URL (barrios) / contraseña (superadmin)
-- **Datos:** hardcodeados en `data.ts` — pendiente migración a Supabase
+- **Datos:** hardcodeados en `data.ts` — pendiente migración a Notion
 
 ---
 
 ## Próximos pasos
 
-- [ ] Migrar datos a Supabase (PostgreSQL + Auth + Realtime)
+- [ ] Migrar datos a Notion
 - [ ] Desarrollar bot de WhatsApp para autorización de residentes
 - [ ] Integrar con NETKEY (plataforma de accesos existente en los barrios)
 - [ ] Panel de residente para historial de autorizaciones
