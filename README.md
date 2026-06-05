@@ -66,5 +66,4 @@ https://<dominio>/admin
 
 - [ ] Migrar datos a Notion
 - [ ] Desarrollar bot de WhatsApp para autorización de residentes
-- [ ] Integrar con NETKEY (plataforma de accesos existente en los barrios)
 - [ ] Panel de residente para historial de autorizaciones
