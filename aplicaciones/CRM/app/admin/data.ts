@@ -14,6 +14,7 @@ export interface Autorizacion {
 export interface UsuarioData {
   role: UserRole
   barrio?: string
+  token?: string
   autorizaciones?: Autorizacion[]
 }
 
@@ -28,6 +29,12 @@ export interface BarrioCliente {
 }
 
 export const PASSWORD = '1234'
+
+// Mapa token → usuario (para barrios/guardias)
+export const TOKEN_MAP: Record<string, string> = {
+  '1234':  'admin1',
+  '12345': 'admin2',
+}
 
 export const BARRIOS_CLIENTES: BarrioCliente[] = [
   { id: '1', nombre: 'Country El Paraíso',  plan: 'Pro',     residentes: 89, autorizacionesHoy: 14, estado: 'activo',     clienteDesde: 'Noviembre 2024' },
@@ -45,6 +52,7 @@ export const USUARIOS: Record<string, UsuarioData> = {
   admin1: {
     role: 'guardia',
     barrio: 'Barrio Las Palmas',
+    token: '1234',
     autorizaciones: [
       { id: '1',  nombre_visitante: 'Pinturería Don Ramón',  tipo: 'proveedor', unidad: 'Casa 11',  vecino_nombre: 'Claudia Vargas',   hora_desde: '08:00', hora_hasta: '11:00' },
       { id: '2',  nombre_visitante: 'Lucía Fernández',       tipo: 'visita',    unidad: 'Casa 14',  vecino_nombre: 'Marcos Pérez',     hora_desde: '09:00', hora_hasta: '12:00' },
@@ -63,6 +71,7 @@ export const USUARIOS: Record<string, UsuarioData> = {
   admin2: {
     role: 'guardia',
     barrio: 'Barrio San Marcos',
+    token: '12345',
     autorizaciones: [
       { id: '1',  nombre_visitante: 'Jardinería Verde',      tipo: 'proveedor', unidad: 'Lote 2',   vecino_nombre: 'Fernando Ríos',    hora_desde: '07:30', hora_hasta: '10:30' },
       { id: '2',  nombre_visitante: 'Sofía Medina',          tipo: 'visita',    unidad: 'Lote 17',  vecino_nombre: 'Jimena Acosta',    hora_desde: '09:00', hora_hasta: '11:30' },
