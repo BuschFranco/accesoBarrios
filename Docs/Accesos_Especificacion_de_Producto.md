@@ -32,7 +32,8 @@ El producto cuenta con tres perfiles de usuario bien definidos:
   * Visualización en tiempo real de la lista de personas autorizadas por lote y sector (plaza).
   * Filtro automático de visitas vigentes (excluyendo aquellas que ya superaron las 48 horas desde su creación).
   * Búsqueda o filtro rápido por Lote/Plaza o Nombre si fuera necesario.
-  * Validación visual: El guardia compara el nombre impreso en el DNI físico del visitante con el nombre pre-autorizado en pantalla. No realiza clics de confirmación, firmas ni carga de datos.
+  * Validación visual: El guardia compara el nombre impreso en el DNI físico del visitante con el nombre pre-autorizado en pantalla.
+  * **Registro de entrada manual:** Al confirmar el ingreso de un visitante, el guardia presiona el botón de check (✓) en la autorización correspondiente. Tras un modal de confirmación, el sistema actualiza el estado de la autorización a **Vencida** en la base de datos, dejando constancia de que la persona ingresó. La autorización pasa a la vista "Vencidas" con el badge **"Entró ✓"**.
 * **Acciones de Gestión (Vista Administrador):**
   * Carga inicial y actualización de la base de datos de Residentes y Lotes (importando planillas Excel/CSV provistas por el country directamente a la base de datos).
 
@@ -54,6 +55,7 @@ graph TD
     %% Capa 1: Entradas y Usuarios (Top)
     Superadmin[Nosotros: Superadmin]
     Admin_Barrio[Administración del Barrio]
+    Guardia[Guardia]
     Excel[Excel/CSV de Residentes]
     Residente[Residentes del Barrio]
 
@@ -61,6 +63,7 @@ graph TD
     subgraph Capa_Interfaces [Interfaces y Canales]
         Panel_Super[Panel Superadmin]
         Panel_Admin_Barrio[Panel Administración Barrio]
+        Panel_Guardia[Panel Guardia - Vista Activas/Vencidas]
         WAP[WhatsApp Business API]
     end
 
@@ -75,12 +78,16 @@ graph TD
 
     %% Conexiones Capa 1 a Capa 2
     Superadmin <-->|Monitorea Suscripciones| Panel_Super
-    Admin_Barrio <-->|Consulta Visual de Accesos| Panel_Admin_Barrio
+    Admin_Barrio <-->|Gestión de Accesos| Panel_Admin_Barrio
+    Guardia <-->|Visualiza y Registra Ingresos| Panel_Guardia
     Residente <-->|Mensajes y Botones| WAP
 
     %% Conexión de Carga de Datos
     Admin_Barrio -->|Sube / Provee| Excel
     Excel -->|Importación Directa| BaseDatos
+
+    %% Registro de entrada manual por guardia
+    Panel_Guardia -->|Check ✓ confirma ingreso - actualiza estado a Vencida| NextAPI
 
     %% Conexiones Capa 2 a Capa 3
     Panel_Super <-->|Llamadas API| NextAPI
@@ -88,7 +95,7 @@ graph TD
     WAP <-->|Webhooks & Mensajes| N8N
 
     %% Conexiones Capa 3 a Capa 4
-    NextAPI <-->|Consulta de Datos| BaseDatos
+    NextAPI <-->|Consulta y Actualiza Datos| BaseDatos
     N8N <-->|Consulta Teléfono & Guarda Visitas| BaseDatos
 ```
 
@@ -103,11 +110,12 @@ graph TD
    * *"Hola Marcos Perez (Lote 14 - Plaza Golf). ¿Confirmás la autorización para Juan Perez por 48 horas? [Sí, confirmar] [No, cancelar]"*.
 4. **Registro:** El residente presiona "Sí, confirmar" y el bot guarda la pre-autorización en el sistema con la fecha y hora de creación.
 
-### Flujo de Control en Entrada (100% Visual)
+### Flujo de Control en Entrada
 1. **Llegada:** El visitante llega a la guardia del country y presenta su DNI físico.
 2. **Verificación:** El guardia mira la pantalla de su panel unificado (organizado por lotes y sectores del barrio).
-3. **Validación:** El guardia busca el lote del residente o el nombre del visitante, constata visualmente que figure autorizado "Juan Perez" para el Lote 14, verifica que el nombre coincida con el DNI físico, y le permite el ingreso. 
-4. **Cero operaciones:** El guardia no realiza ninguna acción en la tablet/pantalla (no hay clics, no se ingresa texto ni se registra la entrada).
+3. **Validación:** El guardia busca el lote del residente o el nombre del visitante, constata visualmente que figure autorizado "Juan Perez" para el Lote 14 y verifica que el nombre coincida con el DNI físico.
+4. **Registro de entrada:** El guardia presiona el botón ✓ en la autorización. El sistema muestra un modal de confirmación con los datos del visitante. Al confirmar, el panel actualiza el estado de la autorización a **Vencida** en la base de datos y muestra el badge **"Entró ✓"** en verde, quedando registrado el ingreso. La autorización pasa a la vista "Vencidas".
+5. **Habilitación:** El guardia habilita el ingreso del visitante.
 
 ---
 
@@ -122,37 +130,3 @@ Se considera integrar un modelo de IA dentro del flujo conversacional del bot de
 * **Experiencia más fluida:** La conversación se siente humana y predecible para el residente, reduciendo la fricción y los errores de uso.
 
 Adicionalmente, adoptar un modelo de IA como capa transversal del producto abre la puerta a extender esa capacidad a otros niveles del negocio, como asistencia al administrador del barrio, resúmenes automáticos de actividad, o gestión de consultas frecuentes, sin necesidad de incorporar nueva infraestructura.
-# Manual Expiration (Check to Mark Authorization as Vencida)
-
-En la vista **Guardia** del panel de administración ahora se muestra un **checkbox** junto a cada autorización. Al marcarlo, la autorización pasa a estado **Vencida** sin esperar a que la hora de fin transcurra. Este cambio actualiza el campo correspondiente en la base de datos (`estado = 'Vencido'`).
-
-## Actualización del Mapa de Funcionamiento
-```mermaid
-graph TD
-    %% Existing nodes
-    Superadmin[Nosotros: Superadmin]
-    Admin_Barrio[Administración del Barrio]
-    Excel[Excel/CSV de Residentes]
-    Residente[Residentes del Barrio]
-    Panel_Super[Panel Superadmin]
-    Panel_Admin_Barrio[Panel Administración Barrio]
-    WAP[WhatsApp Business API]
-    NextAPI[Next.js API Routes]
-    N8N[n8n Workflows]
-    BaseDatos[(Base de Datos)]
-    %% New node for manual check
-    ManualCheck[Check Manual Vencimiento]
-    
-    Superadmin <--> |Monitorea Suscripciones| Panel_Super
-    Admin_Barrio <--> |Consulta Visual de Accesos| Panel_Admin_Barrio
-    Residente <--> |Mensajes y Botones| WAP
-    Admin_Barrio -->|Sube / Provee| Excel
-    Excel -->|Importación Directa| BaseDatos
-    Panel_Super <--> |Llamadas API| NextAPI
-    Panel_Admin_Barrio <--> |Llamadas API| NextAPI
-    WAP <--> |Webhooks & Mensajes| N8N
-    NextAPI <--> |Consulta de Datos| BaseDatos
-    N8N <--> |Consulta Teléfono & Guarda Visitas| BaseDatos
-    Panel_Admin_Barrio -->|Marca Vencida manualmente| ManualCheck
-    ManualCheck -->|Actualiza estado a Vencido| BaseDatos
-```
