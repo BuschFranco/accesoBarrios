@@ -54,8 +54,7 @@ El siguiente mapa muestra cómo fluyen los datos en la plataforma desde el punto
 graph TD
     %% Capa 1: Entradas y Usuarios (Top)
     Superadmin[Nosotros: Superadmin]
-    Admin_Barrio[Administración del Barrio]
-    Guardia[Guardia]
+    Admin_Barrio[Administración del Barrio / Guardia]
     Excel[Excel/CSV de Residentes]
     Residente[Residentes del Barrio]
 
@@ -63,7 +62,6 @@ graph TD
     subgraph Capa_Interfaces [Interfaces y Canales]
         Panel_Super[Panel Superadmin]
         Panel_Admin_Barrio[Panel Administración Barrio]
-        Panel_Guardia[Panel Guardia - Vista Activas/Vencidas]
         WAP[WhatsApp Business API]
     end
 
@@ -78,16 +76,15 @@ graph TD
 
     %% Conexiones Capa 1 a Capa 2
     Superadmin <-->|Monitorea Suscripciones| Panel_Super
-    Admin_Barrio <-->|Gestión de Accesos| Panel_Admin_Barrio
-    Guardia <-->|Visualiza y Registra Ingresos| Panel_Guardia
+    Admin_Barrio <-->|Gestión de Accesos y Registro de Ingresos| Panel_Admin_Barrio
     Residente <-->|Mensajes y Botones| WAP
 
     %% Conexión de Carga de Datos
     Admin_Barrio -->|Sube / Provee| Excel
     Excel -->|Importación Directa| BaseDatos
 
-    %% Registro de entrada manual por guardia
-    Panel_Guardia -->|Check ✓ confirma ingreso - actualiza estado a Vencida| NextAPI
+    %% Registro de entrada manual
+    Panel_Admin_Barrio -->|Check ✓ confirma ingreso - actualiza estado a Vencida| NextAPI
 
     %% Conexiones Capa 2 a Capa 3
     Panel_Super <-->|Llamadas API| NextAPI
