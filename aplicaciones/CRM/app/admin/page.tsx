@@ -475,7 +475,9 @@ function GuardiaPanel({ usuario, onLogout, isDark, toggleDark }: {
   const [search,       setSearch]       = useState('')
   const [customDesde,  setCustomDesde]  = useState('08:00')
   const [customHasta,  setCustomHasta]  = useState('18:00')
-  const [showCsvModal, setShowCsvModal] = useState(false)
+  const [showCsvModal,   setShowCsvModal]   = useState(false)
+  const [manualVencidas, setManualVencidas] = useState<Set<string>>(new Set())
+  const [confirmId,      setConfirmId]      = useState<string | null>(null)
 
   const data = USUARIOS[usuario]
 
@@ -484,8 +486,18 @@ function GuardiaPanel({ usuario, onLogout, isDark, toggleDark }: {
     return () => clearInterval(t)
   }, [])
 
+  const marcarEntrada = (id: string) => {
+    setManualVencidas(prev => new Set(prev).add(id))
+    setConfirmId(null)
+  }
+
+  const confirmando = confirmId ? (data.autorizaciones ?? []).find(a => a.id === confirmId) : null
+
   const lista = (data.autorizaciones ?? [])
-    .filter(a => matchesEstado(a, estado, now))
+    .filter(a => {
+      if (manualVencidas.has(a.id)) return estado === 'vencidas'
+      return matchesEstado(a, estado, now)
+    })
     .filter(a => matchesFranja(a, franja, now, { desde: customDesde, hasta: customHasta }))
     .filter(a => {
       const q = normalize(search)
@@ -496,6 +508,47 @@ function GuardiaPanel({ usuario, onLogout, isDark, toggleDark }: {
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950">
       {showCsvModal && <CsvImportModal onClose={() => setShowCsvModal(false)} />}
+
+      {confirmando && (
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 bg-black/40 backdrop-blur-sm"
+          onClick={() => setConfirmId(null)}>
+          <div className="w-full max-w-sm bg-white dark:bg-gray-900 rounded-3xl shadow-2xl overflow-hidden"
+            onClick={e => e.stopPropagation()}>
+            <div className="bg-emerald-500 px-6 pt-8 pb-6 flex flex-col items-center text-center">
+              <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mb-4">
+                <svg className="w-9 h-9 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h2 className="text-xl font-bold text-white">¿Registrar entrada?</h2>
+              <p className="text-emerald-100 text-sm mt-1">Esta acción marcará la autorización como ingresada</p>
+            </div>
+            <div className="px-6 py-5">
+              <div className="bg-gray-50 dark:bg-gray-800 rounded-2xl px-4 py-3.5 mb-5">
+                <p className="font-semibold text-gray-900 dark:text-white text-base">{confirmando.nombre_visitante}</p>
+                <p className="text-xs text-gray-400 dark:text-gray-500 mt-0.5">
+                  {confirmando.unidad}<span className="mx-1.5">·</span>{confirmando.vecino_nombre}
+                </p>
+                <p className="text-xs font-mono text-gray-500 dark:text-gray-400 mt-1.5">
+                  {confirmando.hora_desde} — {confirmando.hora_hasta}
+                </p>
+              </div>
+              <div className="flex gap-3">
+                <button
+                  onClick={() => setConfirmId(null)}
+                  className="flex-1 py-3 rounded-2xl text-sm font-semibold bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-700 transition cursor-pointer">
+                  Cancelar
+                </button>
+                <button
+                  onClick={() => marcarEntrada(confirmando.id)}
+                  className="flex-1 py-3 rounded-2xl text-sm font-bold bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-sm shadow-emerald-200 dark:shadow-emerald-900 transition cursor-pointer">
+                  Confirmar entrada
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <header className="bg-white dark:bg-gray-900 border-b border-gray-100 dark:border-gray-800 px-5 py-3.5">
         <div className="max-w-xl mx-auto flex items-center justify-between">
@@ -614,20 +667,23 @@ function GuardiaPanel({ usuario, onLogout, isDark, toggleDark }: {
         ) : (
           <div className="space-y-2">
             {lista.map(a => {
-              const vencida = toMin(a.hora_hasta) < nowMin(now)
+              const entro   = manualVencidas.has(a.id)
+              const vencida = entro || toMin(a.hora_hasta) < nowMin(now)
               const activa  = !vencida && toMin(a.hora_desde) <= nowMin(now)
               const tipo    = TIPO_STYLE[a.tipo]
               return (
                 <div key={a.id}
                   className={`bg-white dark:bg-gray-900 rounded-2xl border shadow-sm px-4 py-3.5 flex items-start gap-3 transition ${
-                    vencida
-                      ? 'border-gray-100 dark:border-gray-800 opacity-50'
-                      : activa
-                        ? 'border-indigo-200 dark:border-indigo-800 ring-1 ring-indigo-100 dark:ring-indigo-900'
-                        : 'border-gray-100 dark:border-gray-800'
+                    entro
+                      ? 'border-emerald-100 dark:border-emerald-900 opacity-60'
+                      : vencida
+                        ? 'border-gray-100 dark:border-gray-800 opacity-50'
+                        : activa
+                          ? 'border-indigo-200 dark:border-indigo-800 ring-1 ring-indigo-100 dark:ring-indigo-900'
+                          : 'border-gray-100 dark:border-gray-800'
                   }`}>
                   <div className={`mt-2 w-2 h-2 rounded-full flex-shrink-0 ${
-                    vencida ? 'bg-gray-300 dark:bg-gray-700' : activa ? 'bg-indigo-400' : 'bg-gray-200 dark:bg-gray-700'
+                    entro ? 'bg-emerald-400' : vencida ? 'bg-gray-300 dark:bg-gray-700' : activa ? 'bg-indigo-400' : 'bg-gray-200 dark:bg-gray-700'
                   }`} />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
@@ -635,11 +691,15 @@ function GuardiaPanel({ usuario, onLogout, isDark, toggleDark }: {
                         {a.nombre_visitante}
                       </p>
                       <div className="flex items-center gap-1.5 flex-shrink-0">
-                        {vencida && (
+                        {entro ? (
+                          <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400">
+                            Entró ✓
+                          </span>
+                        ) : vencida ? (
                           <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-gray-100 dark:bg-gray-800 text-gray-400 dark:text-gray-600">
                             Vencida
                           </span>
-                        )}
+                        ) : null}
                         <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${tipo.classes}`}>
                           {tipo.label}
                         </span>
@@ -652,6 +712,17 @@ function GuardiaPanel({ usuario, onLogout, isDark, toggleDark }: {
                       {a.hora_desde} — {a.hora_hasta}
                     </p>
                   </div>
+                  {!vencida && (
+                    <button
+                      onClick={() => setConfirmId(a.id)}
+                      title="Registrar entrada"
+                      className="self-center flex-shrink-0 flex flex-col items-center justify-center gap-1 px-3 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 active:bg-emerald-700 text-white shadow-md shadow-emerald-200 dark:shadow-emerald-900/50 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                    >
+                      <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </button>
+                  )}
                 </div>
               )
             })}
