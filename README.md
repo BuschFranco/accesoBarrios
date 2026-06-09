@@ -1,4 +1,4 @@
-# Accesos
+# Accesos Joaqui wow
 
 Este repositorio es el nexo central del proyecto **Accesos** — sistema de autorización de ingresos para barrios privados y countries.
 
