@@ -1,5 +1,9 @@
 name: Deploy to GitHub Pages
 
+# Publica en un mismo sitio:
+#   /<repo>/          -> CRM (Next.js, export estático)
+#   /<repo>/portal/   -> Portal / landing (Astro, estático)
+
 on:
   push:
     branches: [main]
@@ -17,29 +21,52 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: aplicaciones/CRM
     steps:
       - uses: actions/checkout@v4
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: npm
-          cache-dependency-path: aplicaciones/CRM/package-lock.json
+          node-version: '22'
 
-      - name: Install dependencies
+      # ---- CRM ----
+      - name: CRM - install
+        working-directory: aplicaciones/CRM
         run: npm ci
 
-      - name: Build (static export)
+      - name: CRM - build (static export)
+        working-directory: aplicaciones/CRM
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
 
+      # ---- Portal ----
+      - name: Portal - install
+        working-directory: Portal
+        run: npm ci
+
+      # /api/chat necesita servidor (Vercel); en Pages se omite.
+      - name: Portal - quitar API serverless
+        working-directory: Portal
+        run: rm -rf src/pages/api
+
+      - name: Portal - build (static)
+        working-directory: Portal
+        run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+          PAGES_BASE: /${{ github.event.repository.name }}/portal
+
+      # ---- Unir ambos sitios ----
+      - name: Armar sitio
+        run: |
+          mkdir -p _site
+          cp -r aplicaciones/CRM/out/. _site/
+          mkdir -p _site/portal
+          cp -r Portal/dist/. _site/portal/
+
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: aplicaciones/CRM/out
+          path: _site
 
   deploy:
     needs: build
