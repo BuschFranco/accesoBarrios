@@ -1,0 +1,87 @@
+---
+import { WHATSAPP_URL } from "../config";
+
+const links = [
+  { href: "#solucion", label: "Solución" },
+  { href: "#como-funciona", label: "Cómo funciona" },
+  { href: "#features", label: "Funciones" },
+  { href: "#planes", label: "Planes" },
+];
+---
+
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a class="brand" href="#top" aria-label="Accesos — inicio">
+      <span class="brand__name">Accesos</span>
+    </a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <a class="btn btn-primary header__cta" href={WHATSAPP_URL} target="_blank" rel="noopener">
+      Hablar por WhatsApp
+    </a>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    transition: background 0.3s var(--ease), border-color 0.3s var(--ease),
+      backdrop-filter 0.3s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  .header.is-scrolled {
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(14px);
+    border-bottom-color: var(--c-border);
+    box-shadow: 0 8px 30px -22px rgba(15, 40, 90, 0.5);
+  }
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    gap: 20px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    font-size: 1.18rem;
+  }
+  .nav {
+    display: none;
+    gap: 28px;
+    font-size: 0.95rem;
+    color: var(--c-text-soft);
+  }
+  .nav a {
+    position: relative;
+    transition: color 0.2s var(--ease);
+  }
+  .nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--grad-brand);
+    transition: width 0.3s var(--ease);
+  }
+  .nav a:hover { color: var(--c-text); }
+  .nav a:hover::after { width: 100%; }
+
+  .header__cta { display: none; padding: 11px 20px; font-size: 0.95rem; }
+
+  @media (min-width: 860px) {
+    .nav { display: flex; }
+    .header__cta { display: inline-flex; }
+  }
+</style>

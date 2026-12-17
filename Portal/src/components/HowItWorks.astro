@@ -1,0 +1,92 @@
+---
+const steps = [
+  {
+    n: "01",
+    title: "El residente autoriza por WhatsApp",
+    text: "Escribe el nombre de la visita y elige el tipo (invitado, proveedor o delivery). El bot lo reconoce por su número, sin usuarios ni contraseñas.",
+  },
+  {
+    n: "02",
+    title: "El bot confirma en segundos",
+    text: "“Hola Marcos (Lote 14 · Plaza Golf). ¿Confirmás a Juan Pérez por 48 h?”. Un toque y la visita queda pre-autorizada.",
+  },
+  {
+    n: "03",
+    title: "El guardia valida en pantalla",
+    text: "Ve la lista de autorizaciones vigentes por lote y sector, compara el nombre con el DNI físico y habilita el ingreso.",
+  },
+  {
+    n: "04",
+    title: "Queda registrado el ingreso",
+    text: "El guardia marca el check ✓ y la autorización pasa a “Entró”, dejando trazabilidad completa de cada acceso.",
+  },
+];
+---
+
+<section class="section" id="como-funciona">
+  <div class="container">
+    <div class="head">
+      <h2 class="section-title" data-reveal>
+        De la visita al ingreso, en <span class="gradient-text">cuatro pasos.</span>
+      </h2>
+      <p class="section-lead" data-reveal style="--reveal-delay: 100ms">
+        Un flujo pensado para que nadie tenga que aprender nada nuevo: el residente
+        usa WhatsApp y el guardia solo mira la pantalla.
+      </p>
+    </div>
+
+    <ol class="steps">
+      {steps.map((s, i) => (
+        <li class="step" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
+          <div class="step__n">{s.n}</div>
+          <h3 class="step__title">{s.title}</h3>
+          <p class="step__text">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .head { text-align: center; display: grid; place-items: center; margin-bottom: 54px; }
+  .section-title, .section-lead { margin-inline: auto; }
+
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 22px;
+    counter-reset: step;
+  }
+  @media (min-width: 700px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1040px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+
+  .step {
+    position: relative;
+    padding: 28px 24px;
+    border-radius: var(--radius);
+    border: 1px solid var(--c-border);
+    background: linear-gradient(180deg, var(--c-surface), var(--c-bg-soft));
+    transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
+    overflow: hidden;
+  }
+  .step::before {
+    content: "";
+    position: absolute; inset: 0 0 auto 0; height: 3px;
+    background: var(--grad-brand);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.45s var(--ease);
+  }
+  .step:hover { transform: translateY(-6px); border-color: var(--c-border-strong); }
+  .step:hover::before { transform: scaleX(1); }
+
+  .step__n {
+    font-size: 2.2rem; font-weight: 800; line-height: 1;
+    background: var(--grad-text);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    margin-bottom: 16px;
+  }
+  .step__title { font-size: 1.08rem; margin-bottom: 9px; }
+  .step__text { color: var(--c-text-soft); font-size: 0.92rem; }
+</style>

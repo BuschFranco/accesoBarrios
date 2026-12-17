@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#070b16"/>
+      <stop offset="1" stop-color="#0b1428"/>
+    </linearGradient>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#60a5fa"/>
+      <stop offset="0.5" stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#1d4ed8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="1050" cy="80" r="320" fill="#3b82f6" opacity="0.16"/>
+  <circle cx="120" cy="560" r="280" fill="#22d3ee" opacity="0.10"/>
+  <g transform="translate(90,250)">
+    <rect width="64" height="64" rx="16" fill="url(#g)"/>
+    <path d="M32 12 16 19v14c0 12 9 20 16 23 7-3 16-11 16-23V19L32 12Z" fill="none" stroke="#05070d" stroke-width="3.5" stroke-linejoin="round"/>
+    <path d="m24 33 6 6 12-12" fill="none" stroke="#05070d" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="172" y="298" font-family="Inter, Arial, sans-serif" font-size="40" font-weight="800" fill="#eef3fb">Accesos</text>
+  <text x="90" y="400" font-family="Inter, Arial, sans-serif" font-size="62" font-weight="800" fill="#eef3fb">El ingreso a tu barrio,</text>
+  <text x="90" y="476" font-family="Inter, Arial, sans-serif" font-size="62" font-weight="800" fill="#7fb2ff">autorizado en segundos.</text>
+  <text x="90" y="540" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="500" fill="#aebcd4">Autorizaciones por WhatsApp · Panel de guardia en tiempo real</text>
+</svg>

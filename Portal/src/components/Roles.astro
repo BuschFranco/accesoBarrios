@@ -1,0 +1,93 @@
+---
+const roles = [
+  {
+    tag: "Residentes",
+    title: "Autorizan desde WhatsApp",
+    points: [
+      "Escriben solo el nombre de la visita",
+      "Eligen el tipo: invitado, proveedor o delivery",
+      "Reciben confirmación del bot al instante",
+    ],
+  },
+  {
+    tag: "Guardia & Administración",
+    title: "Validan y gestionan",
+    points: [
+      "Panel en tiempo real por lote y sector",
+      "Validación visual contra el DNI físico",
+      "Registro de ingreso con un check ✓",
+    ],
+    featured: true,
+  },
+  {
+    tag: "Administración del barrio",
+    title: "Cargan la base de residentes",
+    points: [
+      "Importan planillas Excel/CSV de residentes y lotes",
+      "Mantienen actualizada la base del country",
+      "Sin tareas técnicas ni configuraciones complejas",
+    ],
+  },
+];
+---
+
+<section class="section">
+  <div class="container">
+    <div class="head">
+      <h2 class="section-title" data-reveal>
+        Cada persona usa <span class="gradient-text">la herramienta que ya conoce.</span>
+      </h2>
+    </div>
+
+    <div class="grid">
+      {roles.map((r, i) => (
+        <article
+          class:list={["card role", { "role--featured": r.featured }]}
+          data-reveal
+          style={`--reveal-delay: ${i * 90}ms`}
+        >
+          <span class="role__tag">{r.tag}</span>
+          <h3 class="role__title">{r.title}</h3>
+          <ul class="role__points">
+            {r.points.map((p) => (
+              <li>
+                <span class="tick" aria-hidden="true">✓</span>{p}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .head { text-align: center; display: grid; place-items: center; margin-bottom: 54px; }
+  .section-title { margin-inline: auto; }
+
+  .grid { display: grid; gap: 20px; }
+  @media (min-width: 920px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .role__tag {
+    display: inline-block;
+    font-size: 0.76rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--c-brand-bright);
+    margin-bottom: 14px;
+  }
+  .role__title { font-size: 1.22rem; margin-bottom: 18px; }
+  .role__points { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+  .role__points li { display: flex; gap: 11px; color: var(--c-text-soft); font-size: 0.94rem; }
+  .tick {
+    flex: none; width: 22px; height: 22px; border-radius: 7px;
+    display: grid; place-items: center; font-size: 0.72rem; font-weight: 700;
+    background: var(--c-success-soft); color: var(--c-success);
+  }
+
+  .role--featured {
+    border-color: var(--c-border-strong);
+    background:
+      radial-gradient(120% 120% at 50% 0%, rgba(59, 130, 246, 0.16), transparent 60%),
+      linear-gradient(180deg, var(--c-surface-2), var(--c-surface));
+    box-shadow: 0 40px 80px -45px rgba(59, 130, 246, 0.7);
+  }
+</style>

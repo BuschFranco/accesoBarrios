@@ -1,0 +1,227 @@
+---
+import "../styles/global.css";
+import { SITE } from "../config";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+
+const {
+  title = "Accesos — Autorización de ingresos para barrios privados",
+  description = "Accesos digitaliza el control de ingresos en barrios privados y countries. Los residentes autorizan visitas por WhatsApp en segundos y los guardias las validan en tiempo real.",
+  image = "/og-image.svg",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site ?? SITE.url).href;
+const ogImage = new URL(image, Astro.site ?? SITE.url).href;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Accesos",
+  applicationCategory: "BusinessApplication",
+  operatingSystem: "Web, WhatsApp",
+  description,
+  offers: {
+    "@type": "Offer",
+    category: "SaaS",
+  },
+  audience: {
+    "@type": "Audience",
+    audienceType: "Administraciones de barrios privados y countries",
+  },
+};
+---
+
+<!doctype html>
+<html lang="es" class="no-js">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#eaf1fb" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Accesos" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="es_AR" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Iconos -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fuente Inter (preconnect + display swap para buen CLS/LCP) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    />
+
+    <script is:inline set:html={JSON.stringify(jsonLd)} type="application/ld+json" />
+
+    <!-- Quita la clase no-js para habilitar animaciones solo si hay JS -->
+    <script is:inline>
+      document.documentElement.classList.remove("no-js");
+    </script>
+
+    <!-- Loader: pantalla en blanco con fade-out muy suave (CSS crítico inline) -->
+    <style is:inline>
+      #page-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: #ffffff;
+        opacity: 1;
+        transition: opacity 1.1s ease;
+      }
+      #page-loader.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+    </style>
+    <script is:inline>
+      window.addEventListener("load", function () {
+        var l = document.getElementById("page-loader");
+        if (!l) return;
+        requestAnimationFrame(function () {
+          l.classList.add("is-hidden");
+        });
+        setTimeout(function () {
+          if (l && l.parentNode) l.parentNode.removeChild(l);
+        }, 1300);
+      });
+    </script>
+  </head>
+  <body>
+    <div id="page-loader" aria-hidden="true"></div>
+    <slot />
+
+    <!-- Reveal en scroll: IntersectionObserver, ~0.5KB, sin librerías -->
+    <script>
+      const els = document.querySelectorAll("[data-reveal]");
+      if (!("IntersectionObserver" in window) || els.length === 0) {
+        els.forEach((el) => el.classList.add("is-visible"));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15, rootMargin: "0px 0px -8% 0px" }
+        );
+        els.forEach((el) => io.observe(el));
+      }
+
+      // Header con sombra al hacer scroll
+      const header = document.querySelector("[data-header]");
+      if (header) {
+        const onScroll = () =>
+          header.classList.toggle("is-scrolled", window.scrollY > 12);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+      }
+    </script>
+
+    <!-- Smooth scroll con inercia (lerp). ~1KB, sin dependencias. -->
+    <script>
+      (function () {
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const coarse = window.matchMedia("(pointer: coarse)").matches;
+        // Solo con mouse/trackpad y sin "reducir movimiento": en touch el scroll nativo es mejor.
+        if (reduce || coarse) return;
+
+        const root = document.documentElement;
+        root.style.scrollBehavior = "auto"; // evita que el CSS pelee con el JS
+
+        const EASE = 0.085;     // menor = más suave y con más "delay"
+        const HEADER_OFFSET = 80;
+
+        let target = window.scrollY;
+        let current = target;
+        let rafId = null;
+
+        const maxScroll = () =>
+          Math.max(0, root.scrollHeight - window.innerHeight);
+        const clamp = (v) => Math.max(0, Math.min(v, maxScroll()));
+
+        function loop() {
+          current += (target - current) * EASE;
+          if (Math.abs(target - current) < 0.4) {
+            current = target;
+            window.scrollTo(0, current);
+            rafId = null;
+            return;
+          }
+          window.scrollTo(0, current);
+          rafId = requestAnimationFrame(loop);
+        }
+        function start() {
+          if (rafId == null) rafId = requestAnimationFrame(loop);
+        }
+
+        window.addEventListener(
+          "wheel",
+          (e) => {
+            if (e.ctrlKey) return; // permite zoom con ctrl + rueda
+            e.preventDefault();
+            let d = e.deltaY;
+            if (e.deltaMode === 1) d *= 24;            // líneas
+            else if (e.deltaMode === 2) d *= window.innerHeight; // páginas
+            target = clamp(target + d);
+            start();
+          },
+          { passive: false }
+        );
+
+        // Si el scroll viene de otro lado (barra, teclado), resincronizamos.
+        window.addEventListener(
+          "scroll",
+          () => {
+            if (rafId == null) current = target = window.scrollY;
+          },
+          { passive: true }
+        );
+        window.addEventListener("resize", () => {
+          target = clamp(target);
+        });
+
+        // Anclas internas con el mismo glide suave.
+        document.querySelectorAll('a[href^="#"]').forEach((a) => {
+          a.addEventListener("click", (e) => {
+            const id = a.getAttribute("href");
+            if (!id || id === "#") return;
+            const el = document.querySelector(id);
+            if (!el) return;
+            e.preventDefault();
+            target = clamp(
+              window.scrollY + el.getBoundingClientRect().top - HEADER_OFFSET
+            );
+            start();
+            history.pushState(null, "", id);
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
