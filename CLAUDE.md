@@ -9,6 +9,32 @@ Repo central del proyecto **Accesos**: autorización de ingresos a barrios priva
 
 ---
 
+## Revisión de seguridad antes de CADA push (obligatoria, para cualquier usuario)
+
+El repo es **público**: lo que se sube lo puede ver cualquiera y queda en el historial aunque se borre después. **Antes de cada `git push` (a cualquier remoto o rama)** revisá lo que se va a subir y **frená si encontrás información delicada**:
+
+- Contraseñas, claves de API, tokens (GitHub `ghp_`/`gho_`, Google `AIza…`, Gemini, Vercel, JWT, claves privadas `-----BEGIN … PRIVATE KEY-----`, etc.).
+- Variables de entorno: archivos `.env`, `.env.*`, `.vercel/`, `secrets.*`, `credentials.*`, `*.pem`, `*.key` (solo se permiten ejemplos como `.env.example` con valores falsos).
+- Datos personales o direcciones reales: domicilios, teléfonos, emails personales, DNI, nombres de residentes o visitantes reales, datos de clientes. Los datos de demo/prueba obviamente ficticios están bien.
+- Cadenas de conexión a bases de datos, URLs con credenciales (`https://usuario:clave@…`), webhooks privados.
+
+Cómo revisar (hacelo vos, sin pedirle nada al usuario):
+
+1. Mirá qué archivos van a subirse: `git status` y `git diff --stat @{u}..HEAD` (o `git diff --stat origin/<rama>..HEAD`; si la rama es nueva, `git log --stat` de los commits nuevos).
+2. Buscá patrones sospechosos en el contenido que se sube, por ejemplo:
+
+```powershell
+git diff -U0 @{u}..HEAD | Select-String -Pattern "password|passwd|secret|token|api[_-]?key|apikey|private key|BEGIN .*PRIVATE|AIza|ghp_|gho_|sk-|Bearer |://[^/\s]+:[^@\s]+@" 
+git diff --name-only @{u}..HEAD | Select-String -Pattern "(^|/)\.env|\.pem$|\.key$|secret|credential"
+```
+
+3. Mirá también los archivos nuevos sin seguimiento que vayas a agregar con `git add` (no solo el diff): ahí es donde se cuelan los `.env`.
+4. Si hay algo dudoso, **no hagas push**. Sacalo del commit (y agregalo a `.gitignore` si corresponde), y avisá al usuario qué encontraste y dónde, sin repetir el valor del secreto en el chat.
+5. Si un secreto **ya se subió** alguna vez, no alcanza con borrarlo: avisá al usuario/Franco para que lo **rote** (genere uno nuevo) y para decidir cómo limpiar el historial. No reescribas historial ni uses `--force` sin permiso explícito.
+6. Si todo está limpio, decí en una frase que hiciste la revisión y recién ahí hacé el push.
+
+---
+
 ## Trabajar con Joaqui (usuaria no técnica)
 
 Joaqui trabaja en este repo y **no es técnica**. Si el usuario es Joaqui (o dice que lo es, o el contexto lo sugiere), seguí estas reglas durante toda la sesión:
@@ -81,8 +107,11 @@ Antes de ejecutar, decile algo como:
 git status
 git add -A
 git commit -m "Descripción corta de lo que hizo, en castellano"
+# Antes del push: revisión de seguridad (ver sección "Revisión de seguridad antes de CADA push")
 git push
 ```
+
+Antes del `git push` hacé la **revisión de seguridad** y explicale en simple: "Antes de subir, chequeo que no se cuele ninguna contraseña, clave o dato personal, porque la web es pública."
 
 - `git status`: mirar qué archivos cambiaron. Mostráselos en una lista simple y confirmá con ella que es lo esperado.
 - `git add -A`: elegir todos los cambios para guardarlos. Antes revisá que no se cuele nada que no corresponda (contraseñas, `.env`, `node_modules`, archivos temporales).
