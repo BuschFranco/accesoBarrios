@@ -2,6 +2,50 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Acento propio del producto: azul petróleo (en lugar del índigo por defecto). */
+@theme {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --color-accent-50:  #eef5f7;
+  --color-accent-100: #d6e6eb;
+  --color-accent-200: #b0cdd6;
+  --color-accent-300: #7fadbb;
+  --color-accent-400: #4f8a9c;
+  --color-accent-500: #347084;
+  --color-accent-600: #2a5c6e;
+  --color-accent-700: #224a59;
+  --color-accent-800: #1b3b47;
+  --color-accent-900: #142c36;
+  --color-accent-950: #0b1a21;
+}
+
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Superficies del navegador que también llevan el diseño */
+::selection {
+  background: var(--color-accent-200);
+  color: var(--color-accent-950);
+}
+.dark ::selection {
+  background: var(--color-accent-700);
+  color: #fff;
+}
+input {
+  caret-color: var(--color-accent-500);
+}
+:focus-visible {
+  outline: 2px solid var(--color-accent-500);
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: var(--color-accent-300);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse {
+    animation: none;
+  }
 }

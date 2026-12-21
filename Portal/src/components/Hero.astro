@@ -5,23 +5,18 @@ import { WHATSAPP_URL } from "../config";
 <section class="hero" id="top">
   <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="hero__kicker" data-reveal>
-        <span class="hero__kicker-line" aria-hidden="true"></span>
-        Software de control de accesos para barrios privados y countries
-      </p>
-
-      <h1 class="hero__title" data-reveal style="--reveal-delay: 80ms">
+      <h1 class="hero__title" data-reveal>
         El ingreso a tu barrio,
-        <span class="gradient-text">autorizado en segundos.</span>
+        <span class="em-brand">autorizado en segundos.</span>
       </h1>
 
-      <p class="hero__lead" data-reveal style="--reveal-delay: 160ms">
+      <p class="hero__lead" data-reveal style="--reveal-delay: 80ms">
         Los residentes autorizan visitas, proveedores y deliveries desde WhatsApp.
-        El guardia las valida al instante en pantalla. Sin llamadas, sin colas,
-        sin papeles.
+        El guardia las ve al instante en pantalla y compara el nombre con el DNI.
+        Software de control de accesos para barrios privados y countries.
       </p>
 
-      <div class="hero__actions" data-reveal style="--reveal-delay: 240ms">
+      <div class="hero__actions" data-reveal style="--reveal-delay: 160ms">
         <a class="btn btn-primary" href={WHATSAPP_URL} target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
             <path d="M.06 24l1.68-6.13A11.86 11.86 0 0 1 .16 11.9C.16 5.34 5.5 0 12.06 0a11.8 11.8 0 0 1 8.4 3.49 11.8 11.8 0 0 1 3.48 8.41c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.69-1.45L.06 24zM6.6 20.13c1.68 1 3.28 1.6 5.45 1.6 5.45 0 9.9-4.43 9.9-9.88a9.83 9.83 0 0 0-2.9-7 9.78 9.78 0 0 0-6.98-2.9c-5.46 0-9.9 4.44-9.9 9.9 0 2.27.66 3.97 1.77 5.75l-.99 3.62 3.65-.96zM17.5 14.7c-.07-.12-.27-.2-.56-.34-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42z"></path>
@@ -31,107 +26,72 @@ import { WHATSAPP_URL } from "../config";
         <a class="btn btn-ghost" href="#como-funciona">Ver cómo funciona</a>
       </div>
 
-      <ul class="hero__trust" data-reveal style="--reveal-delay: 320ms">
-        <li><strong>0</strong> llamadas telefónicas</li>
-        <li><strong>48&nbsp;h</strong> de vigencia automática</li>
-        <li><strong>Tiempo&nbsp;real</strong> en la guardia</li>
+      <ul class="hero__facts" data-reveal style="--reveal-delay: 240ms">
+        <li>Vigencia automática de 48&nbsp;h</li>
+        <li>Sin usuarios ni contraseñas para el residente</li>
+        <li>Registro de cada ingreso</li>
       </ul>
     </div>
 
-    <!-- Mockup: panel de guardia + chat de WhatsApp -->
-    <div class="hero__visual" data-reveal style="--reveal-delay: 200ms">
-      <!-- Composición decorativa original (panel de guardia + preview de WhatsApp) -->
-      <div class="hero__mockup" aria-hidden="true">
-        <div class="panel float-slow">
-          <div class="panel__head">
-            <span class="panel__live"><i></i> En vivo · Caseta de guardia</span>
-            <span class="panel__time">14 autorizadas hoy</span>
-          </div>
-          <div class="panel__row panel__row--ok">
-            <div>
-              <p class="panel__name">Juan Pérez</p>
-              <p class="panel__meta">Lote 14 · Plaza Golf · Invitado</p>
-            </div>
-            <span class="badge badge--ok">✓ Entró</span>
-          </div>
-          <div class="panel__row">
-            <div>
-              <p class="panel__name">Mensajería Andreani</p>
-              <p class="panel__meta">Lote 22 · Plaza Sur · Delivery</p>
-            </div>
-            <span class="badge">Vigente</span>
-          </div>
-        </div>
+    <!-- Demo en vivo: el chat y la caseta de guardia -->
+    <div class="hero__visual" data-reveal style="--reveal-delay: 120ms">
+      <p class="hero__live-label">
+        <span class="hero__live-dot" aria-hidden="true"></span>
+        Probalo vos: autorizá una visita y mirá cómo aparece en la caseta
+      </p>
 
-        <div class="chat float-fast">
-          <div class="chat__bubble chat__bubble--in">Viene Juan Pérez 🙌</div>
-          <div class="chat__bubble chat__bubble--out">
-            Hola Marcos (Lote 14). ¿Confirmás a <b>Juan Pérez</b> por 48&nbsp;h?
-          </div>
-          <div class="chat__bubble chat__bubble--in chat__bubble--accent">Sí, confirmar ✅</div>
-        </div>
-      </div>
-
-      <!-- Chat REAL con IA: probá el bot de verdad -->
-      <div class="hero__live">
-        <div class="hero__live-cta">
-          <span class="hero__live-badge">
-            <span class="hero__live-dot" aria-hidden="true"></span> Probalo en vivo
-          </span>
-          <svg class="hero__live-arrow" viewBox="0 0 110 110" fill="none" aria-hidden="true">
-            <path d="M12 18 C 70 6, 96 40, 60 88" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-            <path d="M60 88 L 75 82 M60 88 L 62 72" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </div>
-
-        <div class="hero__live-demo">
+      <div class="hero__live-demo">
         <div class="chatbot" data-chat>
-        <div class="chatbot__head">
-          <span class="chatbot__avatar" aria-hidden="true">A</span>
-          <div>
-            <p class="chatbot__name">Accesos · Bot</p>
-            <p class="chatbot__status"><i aria-hidden="true"></i> en línea · demo en vivo</p>
+          <div class="chatbot__head">
+            <span class="chatbot__avatar" aria-hidden="true">A</span>
+            <div>
+              <p class="chatbot__name">Accesos · Bot</p>
+              <p class="chatbot__status"><i aria-hidden="true"></i> en línea · demo</p>
+            </div>
           </div>
+
+          <div class="chatbot__body" data-chat-body role="log" aria-live="polite">
+            <div class="msg msg--bot">Hola, soy el bot de Accesos. ¿A quién querés autorizar hoy?</div>
+          </div>
+
+          <div class="chatbot__suggest" data-chat-suggest>
+            <button type="button" class="chip" data-suggest="Viene un amigo">Viene un amigo</button>
+            <button type="button" class="chip" data-suggest="Mañana viene mi plomero">Mi plomero</button>
+            <button type="button" class="chip" data-suggest="Dejá pasar un delivery de PedidosYa">Un delivery</button>
+          </div>
+          <p class="chatbot__note" data-chat-note hidden>Demo con respuestas de ejemplo.</p>
+
+          <form class="chatbot__form" data-chat-form>
+            <label class="sr-only" for="chat-input">Escribí tu mensaje para el bot</label>
+            <input
+              id="chat-input"
+              class="chatbot__input"
+              data-chat-input
+              type="text"
+              autocomplete="off"
+              maxlength="600"
+              placeholder="Escribí como en WhatsApp…"
+            />
+            <button class="chatbot__send" type="submit" aria-label="Enviar mensaje">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 12 20 4l-4 16-5-6-7-2Z"></path>
+              </svg>
+            </button>
+          </form>
         </div>
 
-        <div class="chatbot__body" data-chat-body role="log" aria-live="polite">
-          <div class="msg msg--bot">¡Hola! 👋 Soy el bot de Accesos. ¿A quién querés autorizar hoy?</div>
-        </div>
-
-        <div class="chatbot__suggest" data-chat-suggest>
-          <button type="button" class="chip" data-suggest="Viene un amigo">Viene un amigo</button>
-          <button type="button" class="chip" data-suggest="Mañana viene mi plomero">Mi plomero</button>
-          <button type="button" class="chip" data-suggest="Dejá pasar un delivery de PedidosYa">Un delivery</button>
-        </div>
-
-        <form class="chatbot__form" data-chat-form>
-          <input
-            class="chatbot__input"
-            data-chat-input
-            type="text"
-            autocomplete="off"
-            maxlength="600"
-            placeholder="Escribí como en WhatsApp…"
-            aria-label="Escribí tu mensaje para el bot"
-          />
-          <button class="chatbot__send" type="submit" aria-label="Enviar mensaje">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M4 12 20 4l-4 16-5-6-7-2Z"></path>
-            </svg>
-          </button>
-        </form>
-        </div>
-
-        <!-- Panel de guardia que registra la autorización en vivo -->
         <div class="regwrap">
-          <aside class="regpanel" aria-label="Registro de la guardia en vivo">
+          <aside class="regpanel" aria-label="Caseta de guardia en vivo">
             <div class="regpanel__head">
               <span class="regpanel__live"><i aria-hidden="true"></i> Caseta de guardia</span>
               <span class="regpanel__count" data-reg-count>0 hoy</span>
             </div>
             <div class="regpanel__body" data-reg-body aria-live="polite">
               <div class="regpanel__empty" data-reg-empty>
-                <span class="regpanel__empty-ico" aria-hidden="true">🛡️</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2 3.5 6v6c0 5 3.6 8.3 8.5 10 4.9-1.7 8.5-5 8.5-10V6L12 2Z" />
+                  <path d="m8.6 12 2.3 2.3 4.5-4.6" />
+                </svg>
                 Autorizá en el chat y la visita aparece acá al instante.
               </div>
             </div>
@@ -141,166 +101,85 @@ import { WHATSAPP_URL } from "../config";
             Notificación enviada al residente
           </p>
         </div>
-        </div>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .hero { padding-block: clamp(24px, 4vw, 48px) clamp(56px, 9vw, 110px); }
+  .hero { padding-block: clamp(32px, 5vw, 64px) clamp(56px, 9vw, 110px); }
   .hero__inner {
     display: grid;
-    gap: 56px;
-    align-items: center;
+    gap: 48px;
+    align-items: start;
   }
   @media (min-width: 980px) {
-    .hero__inner { grid-template-columns: 1.05fr 0.95fr; gap: 40px; }
-  }
-
-  .hero__kicker {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    font-size: 1rem;
-    font-weight: 500;
-    color: var(--c-text-soft);
-  }
-  .hero__kicker-line {
-    flex: none;
-    width: 34px;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--grad-brand);
-  }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.22); }
-    50% { box-shadow: 0 0 0 7px rgba(5, 150, 105, 0.05); }
+    .hero__inner { grid-template-columns: 1fr 1fr; gap: 48px; }
+    .hero__copy { padding-top: 24px; }
   }
 
   .hero__title {
-    font-size: clamp(2.3rem, 6vw, 4rem);
+    font-size: clamp(2.5rem, 6.4vw, 4.4rem);
     font-weight: 800;
-    margin-top: 22px;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    max-width: 14ch;
   }
   .hero__lead {
     color: var(--c-text-soft);
     font-size: 1.15rem;
-    max-width: 52ch;
-    margin-top: 22px;
+    max-width: 50ch;
+    margin-top: 24px;
   }
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
-    margin-top: 34px;
+    margin-top: 32px;
   }
-  .hero__trust {
+  .hero__facts {
     list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 26px;
-    padding: 0;
-    margin: 40px 0 0;
-    color: var(--c-text-dim);
-    font-size: 0.95rem;
-  }
-  .hero__trust strong { color: var(--c-text); font-weight: 700; }
-
-  /* ---- Visual: mockup original (arriba) + chat real "en vivo" (abajo) ---- */
-  .hero__visual {
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  /* Composición decorativa original */
-  .hero__mockup {
-    position: relative;
-    min-height: 300px;
-    display: flex;
-    align-items: center;
-  }
-
-  .panel {
-    width: 100%;
-    background: linear-gradient(180deg, var(--c-surface-2), var(--c-surface));
-    border: 1px solid var(--c-border-strong);
-    border-radius: 20px;
-    padding: 18px;
-    box-shadow: 0 40px 80px -40px rgba(15, 40, 90, 0.4), var(--glow-brand);
-  }
-  .panel__head {
-    display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 14px; margin-bottom: 6px;
-    border-bottom: 1px solid var(--c-border);
-    font-size: 0.82rem; color: var(--c-text-dim);
-  }
-  .panel__live { display: inline-flex; align-items: center; gap: 8px; color: var(--c-text-soft); }
-  .panel__live i {
-    width: 8px; height: 8px; border-radius: 50%; background: var(--c-success);
-    animation: pulse 2.4s var(--ease) infinite;
-  }
-  .panel__row {
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 13px 12px; border-radius: 12px;
-    transition: background 0.25s var(--ease);
-  }
-  .panel__row + .panel__row { margin-top: 4px; }
-  .panel__row:hover { background: rgba(37, 99, 235, 0.06); }
-  .panel__row--ok { background: var(--c-success-soft); }
-  .panel__name { font-weight: 600; font-size: 0.98rem; }
-  .panel__meta { color: var(--c-text-dim); font-size: 0.82rem; margin-top: 2px; }
-  .badge {
-    font-size: 0.78rem; font-weight: 600; padding: 5px 11px; border-radius: 999px;
-    border: 1px solid var(--c-border-strong); color: var(--c-text-soft);
-    white-space: nowrap;
-  }
-  .badge--ok { color: var(--c-on-brand); background: var(--c-success); border-color: transparent; }
-
-  /* Preview estático de WhatsApp (flota sobre el panel) */
-  .chat {
-    position: absolute;
-    right: -6px;
-    bottom: -52px;
-    width: min(280px, 78%);
-    background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(10px);
-    border: 1px solid var(--c-border-strong);
-    border-radius: 18px;
-    padding: 14px;
     display: grid;
     gap: 8px;
-    box-shadow: 0 30px 60px -30px rgba(15, 40, 90, 0.45);
+    padding: 0;
+    margin: 36px 0 0;
+    color: var(--c-text-soft);
+    font-size: 0.98rem;
   }
-  .chat__bubble {
-    font-size: 0.85rem;
-    padding: 9px 13px;
-    border-radius: 14px;
-    max-width: 92%;
+  .hero__facts li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
-  .chat__bubble--in {
-    background: var(--c-surface-2);
-    border: 1px solid var(--c-border);
-    justify-self: end;
-    border-bottom-right-radius: 4px;
-  }
-  .chat__bubble--out {
-    background: var(--grad-brand);
-    color: var(--c-on-brand);
-    justify-self: start;
-    border-bottom-left-radius: 4px;
-    font-weight: 500;
-  }
-  .chat__bubble--accent {
-    background: var(--c-success-soft);
-    border-color: rgba(5, 150, 105, 0.4);
-    color: var(--c-success);
-    font-weight: 600;
+  .hero__facts li::before {
+    content: "";
+    flex: none;
+    width: 14px;
+    height: 3px;
+    background: var(--c-brand);
   }
 
-  /* Bloque del chat real con su cartel "Probalo en vivo" */
-  .hero__live { position: relative; }
+  .hero__live-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 0.98rem;
+    margin-bottom: 14px;
+  }
+  .hero__live-dot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c-brand);
+    animation: live-dot 1.8s var(--ease) infinite;
+  }
+  @keyframes live-dot {
+    0% { box-shadow: 0 0 0 0 rgba(180, 64, 10, 0.55); }
+    70%, 100% { box-shadow: 0 0 0 8px rgba(180, 64, 10, 0); }
+  }
+
   .hero__live-demo {
     display: flex;
     flex-wrap: wrap;
@@ -317,69 +196,9 @@ import { WHATSAPP_URL } from "../config";
     display: flex;
     flex-direction: column;
   }
-  .hero__live-cta {
-    display: flex;
-    align-items: flex-start;
-    gap: 6px;
-    margin-bottom: 14px;
-  }
-  .hero__live-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #fff;
-    padding: 10px 18px;
-    border-radius: 999px;
-    background: var(--grad-brand);
-    box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.75);
-    animation: cta-bob 2.8s var(--ease) infinite;
-  }
-  .hero__live-dot {
-    width: 9px; height: 9px; border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7);
-    animation: live-dot 1.8s var(--ease) infinite;
-  }
-  .hero__live-arrow {
-    flex: none;
-    width: 58px;
-    height: auto;
-    margin-top: 4px;
-    color: var(--c-accent);
-    animation: arrow-bob 1.9s var(--ease) infinite;
-  }
-  @keyframes cta-bob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-3px); }
-  }
-  @keyframes arrow-bob {
-    0%, 100% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(5px) rotate(2deg); }
-  }
-  @keyframes live-dot {
-    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
-    70%, 100% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
-  }
 
-  /* Flotación suave de las tarjetas del mockup */
-  .float-slow { animation: floaty 7s var(--ease) infinite; }
-  .float-fast { animation: floaty 5.5s var(--ease) infinite reverse; }
-  @keyframes floaty {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .float-slow, .float-fast, .panel__live i,
-    .hero__live-dot, .hero__live-badge, .hero__live-arrow { animation: none; }
-  }
-
-  @media (max-width: 520px) {
-    .chat { position: relative; right: 0; bottom: 0; width: 100%; margin-top: 18px; }
-    .hero__mockup { display: block; min-height: 0; }
+    .hero__live-dot { animation: none; }
   }
 </style>
 
@@ -391,9 +210,10 @@ import { WHATSAPP_URL } from "../config";
     const input = root.querySelector<HTMLInputElement>("[data-chat-input]")!;
     const sendBtn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
     const suggest = root.querySelector<HTMLElement>("[data-chat-suggest]");
+    const note = root.querySelector<HTMLElement>("[data-chat-note]");
 
     const GREETING =
-      "¡Hola! 👋 Soy el bot de Accesos. ¿A quién querés autorizar hoy?";
+      "Hola, soy el bot de Accesos. ¿A quién querés autorizar hoy?";
     // El saludo ya está en el HTML; lo sembramos en el historial para dar contexto.
     const messages: { role: "user" | "bot"; text: string }[] = [
       { role: "bot", text: GREETING },
@@ -430,7 +250,7 @@ import { WHATSAPP_URL } from "../config";
       const badge = row.querySelector("[data-badge]") as HTMLButtonElement;
       badge.addEventListener("click", () => {
         if (badge.classList.contains("regrow__badge--in")) return;
-        badge.textContent = "Entró ✓";
+        badge.textContent = "Entró";
         badge.classList.add("regrow__badge--in");
         badge.title = "Ingreso registrado";
         showNote();
@@ -460,6 +280,72 @@ import { WHATSAPP_URL } from "../config";
       return el;
     }
 
+    /* ------------------------------------------------------------------
+       Recorrido guionado: se usa cuando el servidor no tiene IA
+       (por ejemplo en GitHub Pages). No inventa nada: pide nombre y tipo
+       y "autoriza" igual que el bot real.
+       ------------------------------------------------------------------ */
+    type Tipo = "Invitado" | "Proveedor" | "Delivery";
+    const script: { tipo?: Tipo; nombre?: string; empresa?: boolean } = {};
+
+    const RE_PROVEEDOR = /plomer|electricist|gasista|pintor|jardiner|t[eé]cnic|proveedor|service|cerrajer|alba[ñn]il/i;
+    const RE_DELIVERY = /delivery|pedidos ?ya|rappi|mercado ?libre|andreani|correo|env[ií]o|paquete/i;
+    const RE_INVITADO = /amig|visita|invitad|familia|prim[oa]|herman|vecin|cumple/i;
+    const RE_EMPRESA = /pedidos ?ya|rappi|mercado ?libre|andreani|correo argentino|oca|dhl|amazon/i;
+    const RE_NOMBRE = /([A-ZÁÉÍÓÚÑ][a-záéíóúñ]+(?:\s+(?:de\s+|del\s+|la\s+)?[A-ZÁÉÍÓÚÑ][a-záéíóúñ]+)+)/u;
+
+    function scriptedReply(text: string): { reply: string; auth?: { name: string; type: string } } {
+      if (RE_DELIVERY.test(text)) script.tipo = "Delivery";
+      else if (RE_PROVEEDOR.test(text)) script.tipo = "Proveedor";
+      else if (RE_INVITADO.test(text) && !script.tipo) script.tipo = "Invitado";
+
+      const empresa = text.match(RE_EMPRESA);
+      if (empresa) {
+        script.nombre = empresa[0].replace(/\b\w/g, (c) => c.toUpperCase());
+        script.empresa = true;
+        script.tipo = "Delivery";
+      } else {
+        const m = text.match(RE_NOMBRE);
+        if (m) script.nombre = m[1];
+      }
+
+      if (!script.tipo) {
+        return { reply: "Perfecto. ¿Es una visita, un proveedor o un delivery?" };
+      }
+      if (script.tipo === "Delivery" && !script.nombre) {
+        return { reply: "¿De qué empresa es el delivery?" };
+      }
+      if (!script.nombre) {
+        return {
+          reply:
+            "¿Cómo se llama? Necesito nombre y apellido: la guardia lo compara con el DNI.",
+        };
+      }
+      const auth = { name: script.nombre, type: script.tipo };
+      script.tipo = undefined;
+      script.nombre = undefined;
+      script.empresa = undefined;
+      return {
+        reply:
+          "Listo, autoricé a " + auth.name + " (" + auth.type + ") por 48 h. Ya aparece en la caseta de guardia.",
+        auth,
+      };
+    }
+
+    function horaActual() {
+      return new Date().toLocaleTimeString("es-AR", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      });
+    }
+
+    let guionado = false;
+    function usarGuion() {
+      guionado = true;
+      if (note) note.hidden = false;
+    }
+
     async function send(text: string) {
       text = (text || "").trim();
       if (!text || busy) return;
@@ -473,29 +359,43 @@ import { WHATSAPP_URL } from "../config";
       addBubble("user", text);
       const typing = addTyping();
 
+      let reply = "";
+      let auth: { name: string; type: string; time: string } | null = null;
+
       try {
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ messages }),
-        });
-        const data = await res.json().catch(() => ({}));
-        const reply =
-          (data && data.reply) ||
-          "Perdón, tuve un problema para responder. Probá de nuevo 🙏";
-        typing.remove();
-        messages.push({ role: "bot", text: reply });
-        addBubble("bot", reply);
-        if (data && data.authorization) registerAuth(data.authorization);
+        if (!guionado) {
+          const res = await fetch(`${import.meta.env.BASE_URL.replace(/\/$/, "")}/api/chat`, {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify({ messages }),
+          });
+          const data = res.ok ? await res.json().catch(() => null) : null;
+          if (!data || data.unavailable) usarGuion();
+          else {
+            reply = data.reply || "Perdón, tuve un problema para responder. Probá de nuevo.";
+            auth = data.authorization || null;
+          }
+        }
       } catch {
-        typing.remove();
-        addBubble("bot", "No me pude conectar 😕 Revisá tu conexión y probá de nuevo.");
-      } finally {
-        busy = false;
-        input.disabled = false;
-        sendBtn.disabled = false;
-        input.focus();
+        usarGuion();
       }
+
+      if (guionado) {
+        await new Promise((r) => setTimeout(r, 650));
+        const r = scriptedReply(text);
+        reply = r.reply;
+        auth = r.auth ? { ...r.auth, time: horaActual() } : null;
+      }
+
+      typing.remove();
+      messages.push({ role: "bot", text: reply });
+      addBubble("bot", reply);
+      if (auth) registerAuth(auth);
+
+      busy = false;
+      input.disabled = false;
+      sendBtn.disabled = false;
+      input.focus();
     }
 
     form.addEventListener("submit", (e) => {

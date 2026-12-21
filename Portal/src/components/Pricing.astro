@@ -16,24 +16,29 @@ const features = [
   <div class="container">
     <div class="head">
       <h2 class="section-title" data-reveal>
-        Un solo plan, <span class="gradient-text">con todo incluido.</span>
+        Un solo plan, <span class="em-brand">con todo incluido.</span>
       </h2>
       <p class="section-lead" data-reveal style="--reveal-delay: 100ms">
-        Sin versiones recortadas ni funciones bloqueadas. El precio se ajusta al
-        tamaño de tu barrio. Escribinos y armamos la propuesta para tu country.
+        Sin versiones recortadas ni funciones bloqueadas. Escribinos y armamos la
+        propuesta para tu country.
       </p>
     </div>
 
     <article class="card plan" data-reveal>
       <span class="plan__ribbon">Todo incluido</span>
       <h3 class="plan__name">Accesos</h3>
+      <p class="plan__price">Precio según el tamaño de tu barrio</p>
       <p class="plan__desc">
         La plataforma completa de control de ingresos: WhatsApp para residentes,
         panel en tiempo real para la guardia y trazabilidad de cada acceso.
       </p>
       <ul class="plan__features">
         {features.map((f) => (
-          <li><span class="tick" aria-hidden="true">✓</span>{f}</li>
+          <li>
+            <span class="mark mark--ok" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5" /></svg>
+            </span>{f}
+          </li>
         ))}
       </ul>
       <a class="btn btn-primary plan__cta" href={WHATSAPP_URL} target="_blank" rel="noopener">
@@ -50,33 +55,32 @@ const features = [
   .plan {
     display: flex;
     flex-direction: column;
-    max-width: 560px;
+    max-width: 600px;
     margin-inline: auto;
-    border-color: var(--c-border-strong);
-    background:
-      radial-gradient(120% 120% at 50% 0%, rgba(59, 130, 246, 0.16), transparent 62%),
-      linear-gradient(180deg, var(--c-surface-2), var(--c-surface));
-    box-shadow: 0 40px 90px -45px rgba(37, 99, 235, 0.6);
+    border: 2px solid var(--c-ink);
+    padding: 36px;
   }
-  .plan__name { font-size: 1.6rem; margin-bottom: 6px; }
-  .plan__desc { color: var(--c-text-soft); font-size: 0.96rem; margin-bottom: 24px; }
+  .plan__name { font-size: 2rem; margin-bottom: 6px; }
+  .plan__price {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--c-brand);
+    margin-bottom: 14px;
+  }
+  .plan__desc { color: var(--c-text-soft); font-size: 1rem; margin-bottom: 26px; }
   .plan__features {
-    list-style: none; padding: 0; margin: 0 0 28px;
-    display: grid; gap: 13px;
+    list-style: none; padding: 0; margin: 0 0 30px;
+    display: grid; gap: 14px;
   }
   @media (min-width: 560px) { .plan__features { grid-template-columns: repeat(2, 1fr); } }
-  .plan__features li { display: flex; gap: 11px; font-size: 0.94rem; color: var(--c-text-soft); }
-  .tick {
-    flex: none; width: 22px; height: 22px; border-radius: 7px;
-    display: grid; place-items: center; font-size: 0.72rem; font-weight: 700;
-    background: var(--c-success-soft); color: var(--c-success);
-  }
+  .plan__features li { display: flex; gap: 12px; align-items: flex-start; font-size: 0.98rem; color: var(--c-text-soft); }
   .plan__cta { margin-top: auto; width: 100%; }
 
   .plan__ribbon {
-    position: absolute; top: 18px; right: 18px;
-    font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
-    padding: 5px 12px; border-radius: 999px;
-    background: var(--grad-brand); color: var(--c-on-brand);
+    position: absolute; top: 20px; right: 20px;
+    font-size: 0.82rem; font-weight: 700;
+    padding: 4px 12px; border-radius: 6px;
+    background: var(--c-signal); color: var(--c-ink);
   }
 </style>

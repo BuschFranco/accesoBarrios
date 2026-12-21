@@ -4,13 +4,14 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
+  <div class="stripe" aria-hidden="true"></div>
   <div class="container footer__inner">
     <div class="footer__brand">
       <a class="brand" href="#top" aria-label="Accesos — inicio">
         <span class="brand__mark" aria-hidden="true">
           <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
-            <path d="M12 2 3.5 6v6c0 5 3.6 8.3 8.5 10 4.9-1.7 8.5-5 8.5-10V6L12 2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"></path>
-            <path d="m8.6 12 2.3 2.3 4.5-4.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M12 2 3.5 6v6c0 5 3.6 8.3 8.5 10 4.9-1.7 8.5-5 8.5-10V6L12 2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"></path>
+            <path d="m8.6 12 2.3 2.3 4.5-4.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         </span>
         <span class="brand__name">Accesos</span>
@@ -23,6 +24,7 @@ const year = new Date().getFullYear();
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#features">Funciones</a>
       <a href="#planes">Planes</a>
+      <a href="#preguntas">Preguntas</a>
     </nav>
 
     <div class="footer__contact">
@@ -39,38 +41,44 @@ const year = new Date().getFullYear();
 
 <style>
   .footer {
-    border-top: 1px solid var(--c-border);
-    background: linear-gradient(180deg, transparent, var(--c-surface-2));
-    padding-top: 56px;
+    background: var(--c-bg-soft);
+    border-top: 1px solid var(--c-border-strong);
   }
   .footer__inner {
     display: grid;
     gap: 32px;
-    padding-bottom: 40px;
+    padding-block: 48px 40px;
   }
   @media (min-width: 820px) {
     .footer__inner { grid-template-columns: 1.4fr 1fr 1.2fr; align-items: start; }
   }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
-  .brand__mark {
-    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px;
-    color: var(--c-on-brand); background: var(--grad-brand);
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+    font-family: var(--font-display); font-weight: 800; font-size: 1.25rem;
   }
-  .footer__brand p { color: var(--c-text-dim); font-size: 0.92rem; margin-top: 14px; max-width: 34ch; }
+  .brand__mark {
+    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 8px;
+    color: var(--c-on-ink); background: var(--c-ink);
+  }
+  .footer__brand p { color: var(--c-text-soft); font-size: 0.96rem; margin-top: 10px; max-width: 34ch; }
 
-  .footer__nav { display: flex; flex-wrap: wrap; gap: 16px 28px; color: var(--c-text-soft); font-size: 0.95rem; }
-  .footer__nav a:hover { color: var(--c-text); }
+  .footer__nav { display: flex; flex-wrap: wrap; gap: 0 8px; color: var(--c-text-soft); font-size: 0.98rem; align-content: flex-start; }
+  .footer__nav a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 12px; border-radius: 8px; }
+  .footer__nav a:hover { color: var(--c-text); background: var(--c-surface-2); }
 
-  .footer__contact { display: grid; gap: 14px; justify-items: start; }
+  .footer__contact { display: grid; gap: 6px; justify-items: start; }
   @media (min-width: 820px) { .footer__contact { justify-items: end; } }
-  .footer__mail { color: var(--c-text-dim); font-size: 0.92rem; }
-  .footer__mail:hover { color: var(--c-brand-bright); }
+  .footer__mail {
+    display: inline-flex; align-items: center; min-height: 44px;
+    color: var(--c-text-soft); font-size: 0.98rem; text-decoration: underline; text-underline-offset: 3px;
+  }
+  .footer__mail:hover { color: var(--c-brand); }
 
   .footer__bottom {
     display: flex; flex-wrap: wrap; gap: 10px;
     justify-content: space-between;
     padding-block: 22px;
     border-top: 1px solid var(--c-border);
-    color: var(--c-text-dim); font-size: 0.84rem;
+    color: var(--c-text-soft); font-size: 0.88rem;
   }
 </style>

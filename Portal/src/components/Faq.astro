@@ -1,0 +1,98 @@
+---
+import { WHATSAPP_URL } from "../config";
+
+const faqs = [
+  {
+    q: "¿Los residentes tienen que instalar algo?",
+    a: "No. Usan su WhatsApp de siempre. El bot los reconoce por el número de teléfono que la administración del barrio registró, así que no hay usuarios ni contraseñas.",
+  },
+  {
+    q: "¿Tengo que cargar los lotes uno por uno?",
+    a: "No. La administración importa la lista de residentes y lotes desde una planilla Excel o CSV, y la mantiene actualizada de la misma forma.",
+  },
+  {
+    q: "¿Qué ve y qué hace el guardia?",
+    a: "Ve en pantalla las autorizaciones vigentes por lote y sector, en tiempo real. Compara el nombre con el DNI físico de la persona y marca el ingreso con un solo check.",
+  },
+  {
+    q: "¿Cuánto dura una autorización?",
+    a: "48 horas. Después caduca sola y deja de aparecer en la guardia. Si hace falta de nuevo, el residente vuelve a autorizar escribiéndole al bot.",
+  },
+  {
+    q: "¿Queda registro de quién entró?",
+    a: "Sí. Cada ingreso queda registrado: quién entró, a qué lote y cuándo, sin planillas en papel.",
+  },
+  {
+    q: "¿Cuánto cuesta?",
+    a: "Hay un solo plan con todo incluido y el precio depende del tamaño del barrio. Escribinos por WhatsApp y te armamos una propuesta para tu country.",
+  },
+];
+---
+
+<section class="section" id="preguntas">
+  <div class="container">
+    <div class="head">
+      <h2 class="section-title" data-reveal>Preguntas frecuentes</h2>
+    </div>
+
+    <div class="faq" data-reveal>
+      {faqs.map((f) => (
+        <details class="faq__item">
+          <summary>
+            <span>{f.q}</span>
+            <svg class="faq__chev" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+          </summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+
+    <p class="more" data-reveal>
+      ¿Otra duda sobre tu barrio?
+      <a href={WHATSAPP_URL} target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+    </p>
+  </div>
+</section>
+
+<style>
+  .head { text-align: center; display: grid; place-items: center; margin-bottom: 40px; }
+  .section-title { margin-inline: auto; max-width: none; }
+
+  .faq {
+    max-width: 760px;
+    margin-inline: auto;
+    border-top: 2px solid var(--c-ink);
+  }
+  .faq__item { border-bottom: 1px solid var(--c-border-strong); }
+  .faq__item summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 64px;
+    padding-block: 14px;
+    cursor: pointer;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.15rem;
+  }
+  .faq__item summary::-webkit-details-marker { display: none; }
+  .faq__item summary:hover { color: var(--c-brand); }
+  .faq__chev { flex: none; transition: transform 0.25s var(--ease); }
+  .faq__item[open] .faq__chev { transform: rotate(180deg); }
+  .faq__item p {
+    color: var(--c-text-soft);
+    font-size: 1.02rem;
+    max-width: 62ch;
+    padding-bottom: 20px;
+  }
+
+  .more { text-align: center; margin-top: 28px; color: var(--c-text-soft); }
+  .more a {
+    font-weight: 700;
+    color: var(--c-brand);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>

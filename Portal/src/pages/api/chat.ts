@@ -66,8 +66,10 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   if (!apiKey) {
     return json(
       {
+        // La página usa un recorrido guionado cuando el servidor no tiene IA configurada.
+        unavailable: true,
         reply:
-          "El demo todavía no está configurado (falta la API key). Mientras tanto, escribinos por WhatsApp y te lo mostramos en vivo 🙂",
+          "Ahora mismo el asistente con IA no está disponible. Escribinos por WhatsApp y te lo mostramos en vivo.",
       },
       200
     );

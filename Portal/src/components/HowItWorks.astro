@@ -18,7 +18,7 @@ const steps = [
   {
     n: "04",
     title: "Queda registrado el ingreso",
-    text: "El guardia marca el check ✓ y la autorización pasa a “Entró”, dejando trazabilidad completa de cada acceso.",
+    text: "El guardia marca el check y la autorización pasa a “Entró”, dejando trazabilidad completa de cada acceso.",
   },
 ];
 ---
@@ -27,7 +27,7 @@ const steps = [
   <div class="container">
     <div class="head">
       <h2 class="section-title" data-reveal>
-        De la visita al ingreso, en <span class="gradient-text">cuatro pasos.</span>
+        De la visita al ingreso, en <span class="em-brand">cuatro pasos.</span>
       </h2>
       <p class="section-lead" data-reveal style="--reveal-delay: 100ms">
         Un flujo pensado para que nadie tenga que aprender nada nuevo: el residente
@@ -37,8 +37,8 @@ const steps = [
 
     <ol class="steps">
       {steps.map((s, i) => (
-        <li class="step" data-reveal style={`--reveal-delay: ${i * 90}ms`}>
-          <div class="step__n">{s.n}</div>
+        <li class="step" data-reveal style={`--reveal-delay: ${i * 70}ms`}>
+          <div class="step__n num">{s.n}</div>
           <h3 class="step__title">{s.title}</h3>
           <p class="step__text">{s.text}</p>
         </li>
@@ -56,37 +56,22 @@ const steps = [
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 22px;
-    counter-reset: step;
+    gap: 32px 28px;
   }
   @media (min-width: 700px) { .steps { grid-template-columns: repeat(2, 1fr); } }
   @media (min-width: 1040px) { .steps { grid-template-columns: repeat(4, 1fr); } }
 
   .step {
-    position: relative;
-    padding: 28px 24px;
-    border-radius: var(--radius);
-    border: 1px solid var(--c-border);
-    background: linear-gradient(180deg, var(--c-surface), var(--c-bg-soft));
-    transition: transform 0.35s var(--ease), border-color 0.35s var(--ease);
-    overflow: hidden;
+    border-top: 3px solid var(--c-ink);
+    padding-top: 18px;
   }
-  .step::before {
-    content: "";
-    position: absolute; inset: 0 0 auto 0; height: 3px;
-    background: var(--grad-brand);
-    transform: scaleX(0); transform-origin: left;
-    transition: transform 0.45s var(--ease);
-  }
-  .step:hover { transform: translateY(-6px); border-color: var(--c-border-strong); }
-  .step:hover::before { transform: scaleX(1); }
-
   .step__n {
-    font-size: 2.2rem; font-weight: 800; line-height: 1;
-    background: var(--grad-text);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    margin-bottom: 16px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--c-brand);
+    margin-bottom: 14px;
   }
-  .step__title { font-size: 1.08rem; margin-bottom: 9px; }
-  .step__text { color: var(--c-text-soft); font-size: 0.92rem; }
+  .step__title { font-size: 1.2rem; margin-bottom: 10px; }
+  .step__text { color: var(--c-text-soft); font-size: 0.98rem; }
 </style>

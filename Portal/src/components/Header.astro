@@ -6,6 +6,7 @@ const links = [
   { href: "#como-funciona", label: "Cómo funciona" },
   { href: "#features", label: "Funciones" },
   { href: "#planes", label: "Planes" },
+  { href: "#preguntas", label: "Preguntas" },
 ];
 ---
 
@@ -19,10 +20,26 @@ const links = [
       {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
 
-    <a class="btn btn-primary header__cta" href={WHATSAPP_URL} target="_blank" rel="noopener">
-      Hablar por WhatsApp
-    </a>
+    <div class="header__actions">
+      <a class="btn btn-primary header__cta" href={WHATSAPP_URL} target="_blank" rel="noopener">
+        <span class="cta-long">Hablar por WhatsApp</span>
+        <span class="cta-short">WhatsApp</span>
+      </a>
+
+      <!-- Menú móvil sin JS: <details> -->
+      <details class="menu" data-menu>
+        <summary class="menu__btn" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </summary>
+        <nav class="menu__panel" aria-label="Navegación móvil">
+          {links.map((l) => <a href={l.href}>{l.label}</a>)}
+        </nav>
+      </details>
+    </div>
   </div>
+  <div class="stripe" aria-hidden="true"></div>
 </header>
 
 <style>
@@ -30,58 +47,101 @@ const links = [
     position: sticky;
     top: 0;
     z-index: 50;
-    transition: background 0.3s var(--ease), border-color 0.3s var(--ease),
-      backdrop-filter 0.3s var(--ease);
-    border-bottom: 1px solid transparent;
-  }
-  .header.is-scrolled {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(14px);
-    border-bottom-color: var(--c-border);
-    box-shadow: 0 8px 30px -22px rgba(15, 40, 90, 0.5);
+    background: var(--c-bg);
   }
   .header__inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 72px;
-    gap: 20px;
+    height: 68px;
+    gap: 16px;
   }
   .brand {
     display: inline-flex;
     align-items: center;
+    min-height: 44px;
+    padding-right: 8px;
+    font-family: var(--font-display);
     font-weight: 800;
     letter-spacing: -0.02em;
-    font-size: 1.18rem;
+    font-size: 1.3rem;
   }
   .nav {
     display: none;
-    gap: 28px;
-    font-size: 0.95rem;
+    gap: 6px;
+    font-size: 0.98rem;
+    font-weight: 500;
     color: var(--c-text-soft);
   }
   .nav a {
-    position: relative;
-    transition: color 0.2s var(--ease);
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 12px;
+    border-radius: 8px;
+    transition: color 0.2s var(--ease), background 0.2s var(--ease);
   }
-  .nav a::after {
-    content: "";
+  .nav a:hover { color: var(--c-text); background: var(--c-surface-2); }
+
+  .header__actions { display: flex; align-items: center; gap: 8px; }
+  .header__cta { min-height: 44px; padding: 8px 18px; font-size: 0.95rem; }
+  .cta-long { display: none; }
+
+  .menu { position: relative; }
+  .menu__btn {
+    list-style: none;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    border: 2px solid var(--c-ink);
+    cursor: pointer;
+    color: var(--c-ink);
+  }
+  .menu__btn::-webkit-details-marker { display: none; }
+  .menu[open] .menu__btn { background: var(--c-ink); color: var(--c-on-ink); }
+  .menu__panel {
     position: absolute;
-    left: 0;
-    bottom: -6px;
-    width: 0;
-    height: 2px;
-    border-radius: 2px;
-    background: var(--grad-brand);
-    transition: width 0.3s var(--ease);
+    right: 0;
+    top: calc(100% + 10px);
+    min-width: 220px;
+    display: grid;
+    padding: 8px;
+    background: var(--c-surface);
+    border: 2px solid var(--c-ink);
+    border-radius: var(--radius);
   }
-  .nav a:hover { color: var(--c-text); }
-  .nav a:hover::after { width: 100%; }
+  .menu__panel a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding-inline: 14px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  .menu__panel a:hover { background: var(--c-surface-2); }
 
-  .header__cta { display: none; padding: 11px 20px; font-size: 0.95rem; }
-
-  @media (min-width: 860px) {
+  @media (min-width: 440px) {
+    .cta-long { display: inline; }
+    .cta-short { display: none; }
+  }
+  @media (min-width: 920px) {
     .nav { display: flex; }
-    .header__cta { display: inline-flex; }
+    .menu { display: none; }
+    .header__cta { padding: 8px 22px; }
   }
 </style>
+
+<script>
+  // Cierra el menú móvil al elegir una sección
+  const menu = document.querySelector<HTMLDetailsElement>("[data-menu]");
+  if (menu) {
+    menu.querySelectorAll("a").forEach((a) =>
+      a.addEventListener("click", () => menu.removeAttribute("open"))
+    );
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") menu.removeAttribute("open");
+    });
+  }
+</script>
