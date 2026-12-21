@@ -35,10 +35,48 @@ import { WHATSAPP_URL } from "../config";
 
     <!-- Demo en vivo: el chat y la caseta de guardia -->
     <div class="hero__visual" data-reveal style="--reveal-delay: 120ms">
-      <p class="hero__live-label">
-        <span class="hero__live-dot" aria-hidden="true"></span>
-        Probalo vos: autorizá una visita y mirá cómo aparece en la caseta
-      </p>
+      <!-- Composición decorativa: panel de guardia + preview de WhatsApp -->
+      <div class="hero__mockup" aria-hidden="true">
+        <div class="panel float-slow">
+          <div class="panel__head">
+            <span class="panel__live"><i></i> En vivo · Caseta de guardia</span>
+            <span class="panel__time">14 autorizadas hoy</span>
+          </div>
+          <div class="panel__row panel__row--ok">
+            <div>
+              <p class="panel__name">Juan Pérez</p>
+              <p class="panel__meta">Lote 14 · Plaza Golf · Invitado</p>
+            </div>
+            <span class="badge badge--ok">Entró</span>
+          </div>
+          <div class="panel__row">
+            <div>
+              <p class="panel__name">Mensajería Andreani</p>
+              <p class="panel__meta">Lote 22 · Plaza Sur · Delivery</p>
+            </div>
+            <span class="badge">Vigente</span>
+          </div>
+        </div>
+
+        <div class="chat float-fast">
+          <div class="chat__bubble chat__bubble--in">Viene Juan Pérez</div>
+          <div class="chat__bubble chat__bubble--out">
+            Hola Marcos (Lote 14). ¿Confirmás a <b>Juan Pérez</b> por 48&nbsp;h?
+          </div>
+          <div class="chat__bubble chat__bubble--in chat__bubble--accent">Sí, confirmar</div>
+        </div>
+      </div>
+
+      <!-- Chat real: probá el bot -->
+      <div class="hero__live-cta">
+        <span class="hero__live-badge">
+          <span class="hero__live-dot" aria-hidden="true"></span> Probalo en vivo
+        </span>
+        <svg class="hero__live-arrow" viewBox="0 0 110 110" fill="none" aria-hidden="true">
+          <path d="M12 18 C 70 6, 96 40, 60 88" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          <path d="M60 88 L 75 82 M60 88 L 62 72" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </div>
 
       <div class="hero__live-demo">
         <div class="chatbot" data-chat>
@@ -114,8 +152,7 @@ import { WHATSAPP_URL } from "../config";
     align-items: start;
   }
   @media (min-width: 980px) {
-    .hero__inner { grid-template-columns: 1fr 1fr; gap: 48px; }
-    .hero__copy { padding-top: 24px; }
+    .hero__inner { grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
   }
 
   .hero__title {
@@ -159,25 +196,73 @@ import { WHATSAPP_URL } from "../config";
     background: var(--c-brand);
   }
 
-  .hero__live-label {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-weight: 700;
-    font-size: 0.98rem;
-    margin-bottom: 14px;
+  .hero__visual { display: flex; flex-direction: column; gap: 40px; }
+
+  .hero__mockup { position: relative; min-height: 300px; display: flex; align-items: center; }
+  .panel {
+    width: 100%;
+    background: var(--c-surface);
+    border: 1px solid var(--c-border-strong);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 40px 80px -40px rgba(15, 40, 90, 0.4);
   }
-  .hero__live-dot {
-    flex: none;
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--c-brand);
-    animation: live-dot 1.8s var(--ease) infinite;
+  .panel__head {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    padding-bottom: 14px; margin-bottom: 6px;
+    border-bottom: 1px solid var(--c-border);
+    font-size: 0.82rem; color: var(--c-text-soft);
   }
+  .panel__live { display: inline-flex; align-items: center; gap: 8px; }
+  .panel__live i { width: 8px; height: 8px; border-radius: 50%; background: var(--c-success); animation: pulse 2.4s var(--ease) infinite; }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.22); }
+    50% { box-shadow: 0 0 0 7px rgba(5, 150, 105, 0.05); }
+  }
+  .panel__row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 12px; border-radius: 12px; }
+  .panel__row + .panel__row { margin-top: 4px; }
+  .panel__row--ok { background: var(--c-success-soft); }
+  .panel__name { font-weight: 600; font-size: 0.98rem; }
+  .panel__meta { color: var(--c-text-soft); font-size: 0.82rem; margin-top: 2px; }
+  .badge { font-size: 0.78rem; font-weight: 600; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--c-border-strong); color: var(--c-text-soft); white-space: nowrap; }
+  .badge--ok { color: #fff; background: var(--c-success); border-color: transparent; }
+
+  .chat {
+    position: absolute; right: -6px; bottom: -52px; width: min(280px, 78%);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid var(--c-border-strong);
+    border-radius: 18px; padding: 14px; display: grid; gap: 8px;
+    box-shadow: 0 30px 60px -30px rgba(15, 40, 90, 0.45);
+  }
+  .chat__bubble { font-size: 0.85rem; padding: 9px 13px; border-radius: 14px; max-width: 92%; }
+  .chat__bubble--in { background: var(--c-surface-2); border: 1px solid var(--c-border); justify-self: end; border-bottom-right-radius: 4px; }
+  .chat__bubble--out { background: var(--c-brand); color: #fff; justify-self: start; border-bottom-left-radius: 4px; font-weight: 500; }
+  .chat__bubble--accent { background: var(--c-success-soft); border-color: rgba(5, 150, 105, 0.4); color: var(--c-success); font-weight: 600; }
+
+  .hero__live-cta { display: flex; align-items: flex-start; gap: 6px; margin-bottom: -26px; }
+  .hero__live-badge {
+    display: inline-flex; align-items: center; gap: 9px;
+    font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: #fff; padding: 10px 18px; border-radius: 999px; background: var(--c-brand);
+    box-shadow: 0 12px 28px -10px rgba(37, 99, 235, 0.75);
+    animation: cta-bob 2.8s var(--ease) infinite;
+  }
+  .hero__live-dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; animation: live-dot 1.8s var(--ease) infinite; }
+  .hero__live-arrow { flex: none; width: 58px; height: auto; margin-top: 4px; color: var(--c-brand-deep); animation: arrow-bob 1.9s var(--ease) infinite; }
+  @keyframes cta-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  @keyframes arrow-bob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(5px) rotate(2deg); } }
   @keyframes live-dot {
-    0% { box-shadow: 0 0 0 0 rgba(180, 64, 10, 0.55); }
-    70%, 100% { box-shadow: 0 0 0 8px rgba(180, 64, 10, 0); }
+    0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+    70%, 100% { box-shadow: 0 0 0 7px rgba(255, 255, 255, 0); }
+  }
+  .float-slow { animation: floaty 7s var(--ease) infinite; }
+  .float-fast { animation: floaty 5.5s var(--ease) infinite reverse; }
+  @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+  @media (max-width: 520px) {
+    .chat { position: relative; right: 0; bottom: 0; width: 100%; margin-top: 18px; }
+    .hero__mockup { display: block; min-height: 0; }
+    .hero__live-cta { margin-bottom: 0; }
   }
 
   .hero__live-demo {
@@ -198,7 +283,8 @@ import { WHATSAPP_URL } from "../config";
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero__live-dot { animation: none; }
+    .float-slow, .float-fast, .panel__live i,
+    .hero__live-dot, .hero__live-badge, .hero__live-arrow { animation: none; }
   }
 </style>
 

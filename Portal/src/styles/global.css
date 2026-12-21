@@ -1,31 +1,30 @@
 /* ============================================================
    Accesos — Sistema de diseño global
-   Mundo: "libro de guardia". Papel cálido, tinta negra y una sola
-   señal naranja de barrera. Franjas de portón como recurso propio.
+   Azul tinta sobre fondo claro y frío, con un único acento azul.
    ============================================================ */
 
 :root {
   /* Superficies (papel) */
-  --c-bg: #f3eee2;
-  --c-bg-soft: #f9f6ee;
-  --c-surface: #fdfbf6;
-  --c-surface-2: #ece5d4;
-  --c-border: rgba(21, 24, 30, 0.14);
-  --c-border-strong: rgba(21, 24, 30, 0.3);
+  --c-bg: #eaf1fb;
+  --c-bg-soft: #f5f9ff;
+  --c-surface: #ffffff;
+  --c-surface-2: #eef4ff;
+  --c-border: rgba(23, 55, 115, 0.14);
+  --c-border-strong: rgba(23, 55, 115, 0.30);
 
   /* Texto (todos ≥ 4.5:1 sobre el papel) */
-  --c-ink: #15181e;
-  --c-text: #15181e;
-  --c-text-soft: #3c434f;
-  --c-text-dim: #545c69;
+  --c-ink: #0b1626;
+  --c-text: #0b1626;
+  --c-text-soft: #43526e;
+  --c-text-dim: #52617d;
 
   /* Señal: naranja de barrera */
-  --c-brand: #b4400a;        /* texto/acciones sobre papel (5:1) */
-  --c-brand-bright: #e8590c; /* solo decorativo */
-  --c-brand-deep: #8f3208;
-  --c-signal: #f2a007;       /* franjas del portón */
+  --c-brand: #2563eb;
+  --c-brand-bright: #3b82f6;
+  --c-brand-deep: #1d4ed8;
+  --c-signal: #93c5fd;
   --c-on-brand: #ffffff;
-  --c-on-ink: #f9f6ee;
+  --c-on-ink: #f5f9ff;
 
   --c-success: #0f7a4a;
   --c-success-soft: rgba(15, 122, 74, 0.12);
@@ -91,7 +90,7 @@ img, svg { display: block; max-width: 100%; }
   border-radius: 4px;
 }
 
-* { scrollbar-width: thin; scrollbar-color: rgba(21, 24, 30, 0.35) transparent; }
+* { scrollbar-width: thin; scrollbar-color: rgba(23, 55, 115, 0.35) transparent; }
 
 .sr-only {
   position: absolute;
@@ -131,17 +130,8 @@ img, svg { display: block; max-width: 100%; }
 }
 
 /* Énfasis: color de marca, sin degradados */
-.em-brand { color: var(--c-brand); }
+.em-brand { color: var(--c-brand-deep); }
 
-/* Franja de portón: la firma visual del producto */
-.stripe {
-  height: 10px;
-  background: repeating-linear-gradient(
-    -45deg,
-    var(--c-ink) 0 14px,
-    var(--c-signal) 14px 28px
-  );
-}
 
 /* Datos (horarios, lotes): monoespaciado con cifras tabulares */
 .num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
@@ -243,17 +233,19 @@ img, svg { display: block; max-width: 100%; }
   flex-direction: column;
   height: 420px;
   background: var(--c-surface);
-  border: 2px solid var(--c-ink);
-  border-radius: 18px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: 20px;
   overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgba(15, 40, 90, 0.4);
 }
 .chatbot__head {
   display: flex;
   align-items: center;
   gap: 11px;
-  padding: 13px 16px;
-  background: var(--c-ink);
-  color: var(--c-on-ink);
+  padding: 14px 16px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  border-bottom: 1px solid var(--c-border);
 }
 .chatbot__avatar {
   flex: none;
@@ -264,13 +256,13 @@ img, svg { display: block; max-width: 100%; }
   place-items: center;
   font-family: var(--font-display);
   font-weight: 800;
-  background: var(--c-signal);
-  color: var(--c-ink);
+  background: var(--c-brand);
+  color: #fff;
 }
 .chatbot__name { font-weight: 700; font-size: 0.95rem; }
 .chatbot__status {
   font-size: 0.78rem;
-  color: rgba(249, 246, 238, 0.8);
+  color: var(--c-text-soft);
   display: flex;
   align-items: center;
   gap: 6px;
@@ -295,7 +287,7 @@ img, svg { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   gap: 9px;
-  background: var(--c-bg-soft);
+  background: var(--c-surface);
 }
 .msg {
   font-size: 0.92rem;
@@ -313,8 +305,8 @@ img, svg { display: block; max-width: 100%; }
 }
 .msg--bot {
   align-self: flex-start;
-  background: var(--c-surface);
-  border: 1px solid var(--c-border-strong);
+  background: var(--c-surface-2);
+  border: 1px solid var(--c-border);
   border-bottom-left-radius: 4px;
   color: var(--c-text);
 }
@@ -341,7 +333,7 @@ img, svg { display: block; max-width: 100%; }
   flex-wrap: wrap;
   gap: 8px;
   padding: 0 14px 12px;
-  background: var(--c-bg-soft);
+  background: var(--c-surface);
 }
 .chip {
   font: inherit;
@@ -350,17 +342,17 @@ img, svg { display: block; max-width: 100%; }
   min-height: 44px;
   padding: 8px 16px;
   border-radius: 999px;
-  border: 1.5px solid var(--c-ink);
-  background: var(--c-surface);
-  color: var(--c-ink);
+  border: 1px solid var(--c-border-strong);
+  background: var(--c-surface-2);
+  color: var(--c-text);
   cursor: pointer;
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
-.chip:hover { background: var(--c-ink); color: var(--c-on-ink); }
+.chip:hover { background: var(--c-brand); border-color: var(--c-brand); color: #fff; }
 
 .chatbot__note {
   padding: 0 14px 10px;
-  background: var(--c-bg-soft);
+  background: var(--c-surface);
   font-size: 0.8rem;
   color: var(--c-text-dim);
 }
@@ -370,7 +362,7 @@ img, svg { display: block; max-width: 100%; }
   display: flex;
   gap: 8px;
   padding: 12px;
-  border-top: 1px solid var(--c-border-strong);
+  border-top: 1px solid var(--c-border);
   background: var(--c-surface);
 }
 .chatbot__input {
@@ -381,8 +373,8 @@ img, svg { display: block; max-width: 100%; }
   min-height: 44px;
   padding: 10px 16px;
   border-radius: 999px;
-  border: 1.5px solid var(--c-border-strong);
-  background: var(--c-bg-soft);
+  border: 1px solid var(--c-border-strong);
+  background: var(--c-surface-2);
   color: var(--c-text);
   transition: border-color 0.2s var(--ease);
 }
@@ -398,11 +390,11 @@ img, svg { display: block; max-width: 100%; }
   cursor: pointer;
   display: grid;
   place-items: center;
-  color: var(--c-on-ink);
-  background: var(--c-ink);
+  color: #fff;
+  background: var(--c-brand);
   transition: background 0.2s var(--ease), opacity 0.2s var(--ease);
 }
-.chatbot__send:hover { background: var(--c-brand); }
+.chatbot__send:hover { background: var(--c-brand-deep); }
 .chatbot__send:disabled { opacity: 0.5; cursor: not-allowed; }
 
 @media (max-width: 560px) {
@@ -415,16 +407,17 @@ img, svg { display: block; max-width: 100%; }
   flex-direction: column;
   min-height: 220px;
   background: var(--c-surface);
-  border: 2px solid var(--c-ink);
-  border-radius: 14px;
+  border: 1px solid var(--c-border-strong);
+  border-radius: 20px;
   overflow: hidden;
+  box-shadow: 0 40px 80px -40px rgba(15, 40, 90, 0.4);
 }
 .regpanel__head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 14px;
-  border-bottom: 1px solid var(--c-border-strong);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--c-border);
   font-size: 0.82rem;
 }
 .regpanel__live {
@@ -449,7 +442,7 @@ img, svg { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   gap: 8px;
-  background: var(--c-bg-soft);
+  background: var(--c-surface);
 }
 .regpanel__empty {
   margin: auto;
@@ -472,8 +465,8 @@ img, svg { display: block; max-width: 100%; }
   gap: 8px;
   padding: 10px 11px;
   border-radius: 10px;
-  border: 1px solid var(--c-border-strong);
-  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  background: var(--c-surface-2);
   animation: reg-in 0.4s var(--ease) both;
 }
 .regrow--new { animation: reg-in 0.4s var(--ease) both, reg-flash 1.5s var(--ease); }
@@ -482,8 +475,8 @@ img, svg { display: block; max-width: 100%; }
   to { opacity: 1; transform: none; }
 }
 @keyframes reg-flash {
-  0% { box-shadow: 0 0 0 0 rgba(180, 64, 10, 0.5); border-color: var(--c-brand); }
-  100% { box-shadow: 0 0 0 9px rgba(180, 64, 10, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.45); border-color: var(--c-brand); }
+  100% { box-shadow: 0 0 0 9px rgba(37, 99, 235, 0); }
 }
 .regrow__name { font-weight: 700; font-size: 0.95rem; color: var(--c-text); }
 .regrow__meta { color: var(--c-text-soft); font-size: 0.82rem; margin-top: 2px; }
@@ -495,14 +488,14 @@ img, svg { display: block; max-width: 100%; }
   min-height: 32px;
   padding: 4px 12px;
   border-radius: 999px;
-  border: 1.5px solid var(--c-ink);
+  border: 1px solid var(--c-border-strong);
   background: var(--c-surface);
-  color: var(--c-ink);
+  color: var(--c-text);
   white-space: nowrap;
   cursor: pointer;
   transition: background 0.2s var(--ease), color 0.2s var(--ease);
 }
-.regrow__badge:hover { background: var(--c-ink); color: var(--c-on-ink); }
+.regrow__badge:hover { background: var(--c-brand); border-color: var(--c-brand); color: #fff; }
 .regrow__badge--in {
   background: var(--c-success);
   color: #fff;
